@@ -1,0 +1,16 @@
+{
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/about.html", "destination": "/#about", "permanent": true },
+    { "source": "/partners.html", "destination": "/#partners", "permanent": true },
+    { "source": "/reviews.html", "destination": "/#reviews", "permanent": true },
+    { "source": "/contact.html", "destination": "/#contact", "permanent": true },
+    { "source": "/knx.html", "destination": "/#solutions/knx", "permanent": true },
+    { "source": "/security.html", "destination": "/#solutions/security", "permanent": true },
+    { "source": "/water.html", "destination": "/#solutions/water", "permanent": true },
+    { "source": "/wireless-access.html", "destination": "/#solutions/wireless", "permanent": true },
+    { "source": "/hotel.html", "destination": "/#sectors", "permanent": true },
+    { "source": "/hospital.html", "destination": "/#sectors", "permanent": true },
+    { "source": "/commercial.html", "destination": "/#sectors", "permanent": true }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "SMARTNEST™ — Intelligent Living",
+  "description": "Certified smart home, KNX automation, security, commercial, and hospitality building automation solutions across Hosur and Bengaluru.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

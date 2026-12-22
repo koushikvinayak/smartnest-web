@@ -1,0 +1,848 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMARTNEST™ — Intelligent Living. Thoughtfully Connected.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="19e4f8da32fc00be===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B59A70',
+        'on-primary': '#24221F',
+        'primary-hover': '#A3885E',
+        'primary-text': '#735D3A',
+        'primary-tint': '#F4EFE6',
+        'on-primary-tint': '#24221F',
+        'secondary': '#9A9286',
+        'on-secondary': '#24221F',
+        'warm-sand': '#E8E2D8',
+        'on-warm-sand': '#24221F',
+        'surface': '#F8F6F1',
+        'surface-white': '#FFFFFF',
+        'surface-sage': '#F3EFE7',
+        'on-surface': '#24221F',
+        'on-surface-muted': '#6B645B',
+        'border-subtle': '#E8E2D8',
+        'outline': '#9A9286',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#24221F',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-sm': '64px',
+        'section-md': '96px',
+        'section-lg': '128px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-1.2px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-eyebrow': ['12px', { lineHeight: '16px', letterSpacing: '1.8px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'image-hover': '600ms',
+        'section-reveal': '700ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+        'section-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'section-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preload" as="image" href="../../images/hero-banner.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Cinematic Luxury Intro Choreography (plays once on fresh load) */
+    @keyframes curtainFadeOut {
+      0% { opacity: 1; visibility: visible; }
+      100% { opacity: 0; visibility: hidden; }
+    }
+    @keyframes heroImageReveal {
+      0% { clip-path: inset(100% 0 0 0); transform: scale(1.08); }
+      100% { clip-path: inset(0% 0 0 0); transform: scale(1); }
+    }
+    @keyframes heroLineUp {
+      0% { opacity: 0; transform: translateY(105%); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes heroFadeUp {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes headerFadeDown {
+      0% { opacity: 0; transform: translateY(-10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .intro-curtain {
+      animation: curtainFadeOut 280ms cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
+    }
+    .intro-header {
+      animation: headerFadeDown 450ms cubic-bezier(0.22, 1, 0.36, 1) 1150ms both;
+    }
+    .intro-hero-image {
+      animation: heroImageReveal 650ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+    }
+    .hero-line-mask {
+      display: block;
+      overflow: hidden;
+    }
+    .hero-line-inner {
+      display: block;
+      animation: heroLineUp 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .hero-line-1 { animation-delay: 450ms; }
+    .hero-line-2 { animation-delay: 570ms; }
+    .hero-line-3 { animation-delay: 690ms; }
+    .hero-line-4 { animation-delay: 810ms; }
+
+    .intro-eyebrow {
+      animation: heroFadeUp 450ms cubic-bezier(0.22, 1, 0.36, 1) 400ms both;
+    }
+    .intro-desc {
+      animation: heroFadeUp 450ms cubic-bezier(0.22, 1, 0.36, 1) 850ms both;
+    }
+    .intro-cta-1 {
+      animation: heroFadeUp 420ms cubic-bezier(0.22, 1, 0.36, 1) 1050ms both;
+    }
+    .intro-cta-2 {
+      animation: heroFadeUp 420ms cubic-bezier(0.22, 1, 0.36, 1) 1170ms both;
+    }
+    .intro-trust {
+      animation: heroFadeUp 420ms cubic-bezier(0.22, 1, 0.36, 1) 1220ms both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .intro-curtain {
+        display: none !important;
+      }
+      .intro-header,
+      .intro-hero-image,
+      .hero-line-inner,
+      .intro-eyebrow,
+      .intro-desc,
+      .intro-cta-1,
+      .intro-cta-2,
+      .intro-trust {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+      }
+      html { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-tint selection:text-on-surface overflow-x-hidden">
+
+  <!-- Minimal Ivory Initial Loading Curtain (0-250ms) -->
+  <div id="intro-curtain" aria-hidden="true" class="intro-curtain fixed inset-0 z-[100] bg-surface flex flex-col items-center justify-center gap-gutter-sm pointer-events-none">
+    <span class="font-label text-label-lg tracking-widest uppercase text-on-surface">SMARTNEST™</span>
+    <span class="w-10 h-px bg-primary"></span>
+  </div>
+
+  <!-- Sticky Architectural Header -->
+  <header id="site-header" class="intro-header sticky top-0 z-50 bg-surface-white border-b border-border-subtle transition-colors duration-state-change ease-state-change">
+    <div class="max-w-[1360px] mx-auto px-gutter-lg md:px-gutter-2xl h-20 flex items-center justify-between gap-gutter-lg">
+      <!-- Left: Brand Wordmark -->
+      <a href="#hero" class="flex items-center gap-3 text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-xs">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-primary shrink-0">
+          <rect x="1.5" y="1.5" width="25" height="25" rx="2" stroke="currentColor" stroke-width="1.5"></rect>
+          <path d="M8 19V11.5L14 7L20 11.5V19" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path>
+          <circle cx="14" cy="14.5" r="2" fill="currentColor"></circle>
+        </svg>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg tracking-widest uppercase text-on-surface whitespace-nowrap">SMARTNEST™</span>
+      </a>
+
+      <!-- Centre: Primary Navigation -->
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="#hero" data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text border-b border-primary pb-0.5 transition-colors duration-state-change">Home</a>
+        <a href="#solutions" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-primary-text transition-colors duration-state-change">Smart Solutions</a>
+        <a href="#knx" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-primary-text transition-colors duration-state-change">KNX Automation</a>
+        <a href="#commercial" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-primary-text transition-colors duration-state-change">Commercial</a>
+        <a href="#testimonials" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-primary-text transition-colors duration-state-change">About Us</a>
+      </nav>
+
+      <!-- Right: Contact & Book Consultation CTA -->
+      <div class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface hover:text-primary-text transition-colors duration-state-change">Contact</a>
+        <!-- COMPONENT: button-primary -->
+        <a href="#consultation" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg px-gutter-lg py-3 rounded-sm transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap">
+          <span data-design-text-token="label-lg">Book Consultation</span>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Trigger -->
+      <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm border border-border-subtle text-on-surface hover:border-primary hover:text-primary-text transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" hidden class="lg:hidden bg-surface-white border-t border-border-subtle px-gutter-lg py-gutter-lg">
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-md">
+        <a href="#hero" class="font-label text-label-lg text-primary-text py-2 border-b border-border-subtle">Home</a>
+        <a href="#solutions" class="font-label text-label-lg text-on-surface py-2 border-b border-border-subtle">Smart Solutions</a>
+        <a href="#knx" class="font-label text-label-lg text-on-surface py-2 border-b border-border-subtle">KNX Automation</a>
+        <a href="#commercial" class="font-label text-label-lg text-on-surface py-2 border-b border-border-subtle">Commercial</a>
+        <a href="#testimonials" class="font-label text-label-lg text-on-surface py-2 border-b border-border-subtle">About Us</a>
+        <a href="#contact" class="font-label text-label-lg text-on-surface py-2 border-b border-border-subtle">Contact</a>
+        <a href="#consultation" class="mt-gutter-sm inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg px-gutter-lg py-3 rounded-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Book Consultation</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 4. HERO SECTION — HIGHEST PRIORITY -->
+    <section id="hero" class="bg-surface-white border-b border-border-subtle">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg md:px-gutter-2xl py-gutter-xl lg:py-gutter-2xl min-h-[86vh] flex items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-gutter-2xl items-center w-full">
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg py-gutter-md">
+            <span data-design-text-token="label-eyebrow" class="intro-eyebrow font-label text-label-eyebrow uppercase text-primary-text">
+              CERTIFIED SMART HOME &amp; BUILDING AUTOMATION
+            </span>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-on-surface text-balance">
+              <span class="hero-line-mask"><span class="hero-line-inner hero-line-1">Intelligence,</span></span>
+              <span class="hero-line-mask"><span class="hero-line-inner hero-line-2">seamlessly</span></span>
+              <span class="hero-line-mask"><span class="hero-line-inner hero-line-3">woven into</span></span>
+              <span class="hero-line-mask"><span class="hero-line-inner hero-line-4">everyday living.</span></span>
+            </h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="intro-desc font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">
+              Experience a smarter way of living with thoughtfully integrated automation for lighting, climate, security and energy. Designed around your lifestyle, built for your comfort.
+            </p>
+
+            <!-- Refined CTAs -->
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <!-- COMPONENT: button-primary -->
+              <a href="#solutions" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="intro-cta-1 inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg px-gutter-lg py-3.5 rounded-sm transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-lg">Explore Our Solutions</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#consultation" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="intro-cta-2 inline-flex items-center justify-center bg-surface-white text-on-surface border border-border-subtle hover:border-primary hover:text-primary-text font-label text-label-lg px-gutter-lg py-3.5 rounded-sm transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-lg">Book a Consultation</span>
+              </a>
+            </div>
+
+            <!-- Subtle Trust & Location Strip -->
+            <div class="intro-trust mt-gutter-md pt-gutter-lg border-t border-border-subtle flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+                KNX Certified Partner <span class="text-primary-text mx-1.5">|</span> Intelligent Building Solutions
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted whitespace-nowrap">
+                Hosur · Bengaluru · India
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Architectural Hero Photograph (Original Client Asset) -->
+          <div class="lg:col-span-7">
+            <div class="relative overflow-hidden rounded-sm border border-border-subtle bg-warm-sand aspect-[16/10] lg:aspect-[4/3]">
+              <img id="hero-parallax-img" src="https://lh3.googleusercontent.com/aida/ALJJyrC0-DdaeIM4HOWCWsEnzrgZqhq-AlWWkzzyedj8Som3gIDwdmswIrgbRLViPM14pdXmRIOCtJ4iSQN4EhiHFxHnPuf3-98ulb2ZoQo6i_tTm52Dcwbji--m1xuA5gnWyIU-HKeq_BurhIdP3MsyjjebSMafP81NdUQK2cIvqCjI2hjcECHfs-QpuH2FjZ8QxCUZU7Csw3ZPZWv5tUn60eLP7XiJFGGkXFT1AZs0FRPMxwriYYJh" alt="Modern luxury smart villa overlooking the ocean with integrated architectural lighting" class="intro-hero-image w-full h-full object-cover object-right will-change-transform" data-stitch-original-src="05ba97f44c8029a0===../../images/hero-banner.webp">
+              <!-- Subtle left-edge daylight vignette only where needed for seamless bright framing -->
+              <div class="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-surface-white/25 to-transparent"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TRUST AND CREDENTIAL SECTION -->
+    <section aria-label="Credentials and standards" class="bg-surface-white border-b border-border-subtle reveal-section">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg md:px-gutter-2xl py-gutter-xl md:py-gutter-2xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border-subtle">
+          <div class="py-gutter-md sm:py-0 sm:pr-gutter-lg flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-eyebrow" class="font-label text-label-eyebrow uppercase text-primary-text">KNX CERTIFIED</span>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">Partner No. 153229</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Official KNX Partner No. 153229.</p>
+          </div>
+
+          <div class="py-gutter-md sm:py-0 sm:px-gutter-lg flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-eyebrow" class="font-label text-label-eyebrow uppercase text-primary-text">ECOSYSTEM BRANDS</span>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">500+ Brands</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Interoperable technology ecosystem.</p>
+          </div>
+
+          <div class="py-gutter-md sm:py-0 sm:px-gutter-lg flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-eyebrow" class="font-label text-label-eyebrow uppercase text-primary-text">ENERGY EFFICIENCY</span>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">Up to 30%</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Potential energy savings with KNX automation.</p>
+          </div>
+
+          <div class="py-gutter-md sm:py-0 sm:pl-gutter-lg flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-eyebrow" class="font-label text-label-eyebrow uppercase text-primary-text">CUSTOMISED SOLUTIONS</span>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Tailored Architecture</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Residential, commercial and hospitality applications.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SMART SOLUTIONS SECTION -->
+    <section id="solutions" class="bg-surface py-section-sm md:py-section-md reveal-section">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg md:px-gutter-2xl">
+        <!-- Section Header -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end mb-gutter-2xl">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-eyebrow" class="font-label text-label-eyebrow uppercase text-primary-text">INTELLIGENT SOLUTIONS</span>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Technology designed around the way you live.
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty">
+              Every space is different. We bring lighting, climate, security and connected systems together to create environments that understand your needs.
+            </p>
+          </div>
+        </div>
+
+        <!-- Asymmetric Editorial Image Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-stretch">
+          <!-- 01 — KNX SMART AUTOMATION (Wide 7 cols) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="md:col-span-7 group bg-surface-white border border-border-subtle rounded-sm overflow-hidden flex flex-col">
+            <div class="aspect-[16/10] overflow-hidden bg-warm-sand">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkdeTd74Td7Fc1_iyzll-Mpf4tJFA488whmBsFKBxHQDD0iTCPqou38Q07rDuMvUb5xzWCeSVH2EYTz-8p2-QhwOeyakdgX2-VASve09Z1RX5jZn1Ex1H7E2Pf1_FOaNYe81Lxn5GySyyy7A3ZsbjpYtZ3go84oAPnvadGFYxkIyS7tNUcvnEXv1NPnf0q-cEx9o04snLUTqvdrFvdhnMYedqIOEKw8T-gEkVcrWN1Uy-kePTvRA" alt="Luxury minimalist living room with KNX wall touch panel and automated linen curtains" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" data-stitch-original-src="03872bc5afc5c3c4===../../images/solution_knx.jpg">
+            </div>
+            <div class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-sm flex-1 justify-between">
+              <div class="flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-eyebrow" class="font-label text-label-eyebrow uppercase text-primary-text">01 — KNX SMART AUTOMATION</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Unified Architectural Control</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-prose">
+                  Intelligent control for lighting, climate, curtains, energy and integrated building systems.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 — WIRELESS & GATE AUTOMATION (Tall 5 cols) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="md:col-span-5 group bg-surface-white border border-border-subtle rounded-sm overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] md:aspect-[4/3.6] overflow-hidden bg-warm-sand">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtaQ28BNcY1n3ib_KmGny-g8m_zgciJlBw37adKw5eqT6PWolOYYIOuF0rvRHhdNNb4-IcWy4shuTL8Qz7NLMDOyKhZEu3T67eMolmKOCJA8vaeQcrbWguI8SXcJcN8NIjhjY9G4qrEpJJAs202VHvkDAR_UsfsMo84Ga6J2nQ0XXSKssNDy_g0_3TwUe7wrygUOkj0YS39Fo33lpykclxgGBKgZ7gpQBZ65iDz_6BjdpjNLRlLR5tznCzqmgJPug" alt="Contemporary white villa entrance with automated architectural driveway gate" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" data-stitch-original-src="29122b5bcf8b65a5===../../images/solution_wireless_gate.jpg">
+            </div>
+            <div class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-sm flex-1 justify-between">
+              <div class="flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-eyebrow" class="font-label text-label-eyebrow uppercase text-primary-text">02 — WIRELESS &amp; GATE AUTOMATION</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Effortless Arrival &amp; Retrofit</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                  Smart switches, wireless controls, automated gates, voice integration and video doorbells.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 — INTELLIGENT SECURITY (5 cols) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="md:col-span-5 group bg-surface-white border border-border-subtle rounded-sm overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] overflow-hidden bg-warm-sand">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAb7G6TY11Ynk6Ty3xu5q6alDfTWBxzXIuF6-ya8cOFTUCvz-MaboE6EgfiXW2zoPLKp9R-YzXwbP4n--lyUeyQqTsmDcYwrPKc6VqTtD8QrXbuOTMQQqltBqvL2ezli7OTbIZF-vD8mVsmXRFxZvima2QWkPYk7sNeg9HYarvHPfBBPtrVw-FHB0H6VSCAKSqEn6I2M3ADBe7Do-_Z1jz798MZUnXspciwWBPxBleVXcuxF3ICmnxnYy38uQ" alt="Minimalist brushed-steel biometric smart lock on an architectural oak entrance door" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" data-stitch-original-src="a43e31079e214d6d===../../images/solution_security.jpg">
+            </div>
+            <div class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-sm flex-1 justify-between">
+              <div class="flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-eyebrow" class="font-label text-label-eyebrow uppercase text-primary-text">03 — INTELLIGENT SECURITY</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Discreet Perimeter Protection</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                  Biometric smart locks, intrusion alarms, video doorbells and intelligent CCTV surveillance.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 — AUTOMATIC WATER CONTROL (Wide 7 cols) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="md:col-span-7 group bg-surface-white border border-border-subtle rounded-sm overflow-hidden flex flex-col">
+            <div class="aspect-[16/10] overflow-hidden bg-warm-sand">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDvF8_375moeRH_kAY10_RUvCapOBrUMm1P-X7Pw12tpAJTrEvgq9MEM7i5SWPTI6FytxcohMS0OWlWjhkPhKoCDZ1x84TKpijnWMYRC84BB3p9Toh8vWZq3ybkjwtDHZlVakskbasBUVshoTAa1VnhEGxq19NvNGXP1nF4sjdpxUXHL4Pb-pt06TvnAI8ooaj3mU-F9-htXmKjAfMRQylZw9n3dfiRtD2YGOLxBqqknNeub14OkqIizQ" alt="Serene minimalist courtyard with reflecting water basin and limestone paving" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" data-stitch-original-src="51be1a26f56198b1===../../images/solution_water.jpg">
+            </div>
+            <div class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-sm flex-1 justify-between">
+              <div class="flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-eyebrow" class="font-label text-label-eyebrow uppercase text-primary-text">04 — AUTOMATIC WATER CONTROL</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Precision Resource Management</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-prose">
+                  Smart tank monitoring, automatic pump operation and dry-run protection.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. KNX FEATURE SECTION -->
+    <section id="knx" class="bg-surface-white border-y border-border-subtle py-section-sm md:py-section-md reveal-section">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg md:px-gutter-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-gutter-2xl items-center">
+          <!-- Architectural Photo -->
+          <div class="lg:col-span-6">
+            <div class="overflow-hidden rounded-sm border border-border-subtle bg-warm-sand aspect-[4/3]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-tMKfkNrNlVREnvNA7jHUghiHZ5SfswZIdfVTPvnavrJt3uOCM-mjYCefe3iMc2JCnSJ_LnjCUXks7gWu5NWDrlkHZxZYpUQEWUfaqyz-lzEcf6rLlmcIIS9rPNpk_ZZQtWceN2mDLoFbM1VR8UgKHq2xNxv0k4PEwigbwV96DHhvoJYv5mBfpKEazRBWJaEa_sYCVVgFbF_gYIv-gjjCd-_pdNW3EdTtSpA8aJaL_UVbUX_U" alt="Sunlit luxury open-plan residence with automated architectural lighting and shading" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover hover:scale-[1.02]" data-stitch-original-src="bfda7cee3b69fc2e===../../images/knx_feature.jpg">
+            </div>
+          </div>
+
+          <!-- Editorial Content -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg lg:pl-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm border-l-2 border-secondary pl-gutter-lg">
+              <span data-design-text-token="label-eyebrow" class="font-label text-label-eyebrow uppercase text-primary-text">
+                THE GLOBAL STANDARD FOR INTELLIGENT BUILDINGS
+              </span>
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+                A smarter way to experience architecture.
+              </h2>
+            </div>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty">
+              Powered by the KNX open standard, SmartNest brings together lighting, climate, shading, security and energy management into one intelligent environment.
+            </p>
+
+            <!-- Feature List -->
+            <ul class="divide-y divide-border-subtle border-y border-border-subtle">
+              <li class="py-3 flex items-center gap-gutter-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">ISO/IEC 14543 certified technology.</span>
+              </li>
+              <li class="py-3 flex items-center gap-gutter-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">500+ interoperable ecosystem brands.</span>
+              </li>
+              <li class="py-3 flex items-center gap-gutter-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Potential energy savings of up to 30%.</span>
+              </li>
+              <li class="py-3 flex items-center gap-gutter-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">ETS-programmed automation.</span>
+              </li>
+              <li class="py-3 flex items-center gap-gutter-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">KNX Partner No. 153229.</span>
+              </li>
+            </ul>
+
+            <div class="pt-gutter-xs">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="#consultation" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="group inline-flex items-center gap-gutter-sm text-primary-text hover:text-primary-hover font-label text-label-lg py-gutter-sm border-b border-primary/40 hover:border-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Discover KNX Automation</span>
+                <span class="material-symbols-outlined text-[18px] transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. COMMERCIAL AND HOSPITALITY SOLUTIONS -->
+    <section id="commercial" class="bg-surface py-section-sm md:py-section-md reveal-section">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg md:px-gutter-2xl">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl mb-gutter-2xl">
+          <span data-design-text-token="label-eyebrow" class="font-label text-label-eyebrow uppercase text-primary-text">BEYOND RESIDENTIAL</span>
+          <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+            Intelligent spaces. Limitless possibilities.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl items-stretch">
+          <!-- Panel 1: Commercial -->
+          <article class="group bg-surface-white border border-border-subtle rounded-sm overflow-hidden flex flex-col">
+            <div class="aspect-[3/4] overflow-hidden bg-warm-sand">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDY_r7fMyzoQAR660_fLr-ROtWeOtHt9_6zt-CPIcfXtYYfU1KpCJP75uqFsI3WwLY-92y5rRMjjDbs-D9QTgkHRzKIj8a9CIgK5lq5lRrJ-6a_bmUBoLdF_mHK7oa0_8xps433cFyMO4YCSf6hTqht-p2Vt9ZBpzyl0njov2Ku1OrB_MNq2hmsZs3zSyx_SyS5ExTjZp_bEExsPhxBojkGm56Qj-f6XdKSa0MB4Mp9dW440GGEmxAdxUNezw" alt="Bright contemporary corporate office lobby with daylight-harvesting linear lighting" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" data-stitch-original-src="c71d0373a42c8d47===../../images/sector_commercial.jpg">
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+              <span data-design-text-token="label-eyebrow" class="font-label text-label-eyebrow uppercase text-primary-text">COMMERCIAL AUTOMATION</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                Smart office lighting, DALI daylight harvesting, HVAC scheduling, energy monitoring and access control.
+              </p>
+            </div>
+          </article>
+
+          <!-- Panel 2: Hotel -->
+          <article class="group bg-surface-white border border-border-subtle rounded-sm overflow-hidden flex flex-col">
+            <div class="aspect-[3/4] overflow-hidden bg-warm-sand">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDxR5j2w20kYDa11-LVHUehFHTXyfU1LbP8WPZPv82lu1mu_Rk-dNuHb_HACYxym8SRDh3d5pyDiIciV1Ud1YxT2ONrU8nZ70zpAqPIRmj9Ryq2iae30Sun4fAFJFOfDVYHv_Ob0u0ThougmU1vd0T6dga0H-zLd6G69ewcl0Ykwaio1-3FYtLqqLVmnYllq_5Kp60ijez4l_GLAe6wzGILFH6YJpFqUFfeIe-aXpluWt_i_WpdYA" alt="Minimalist luxury boutique hotel suite in bright daylight with bedside smart glass panel" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" data-stitch-original-src="17a7f3fd7eb0782e===../../images/sector_hotel.jpg">
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+              <span data-design-text-token="label-eyebrow" class="font-label text-label-eyebrow uppercase text-primary-text">HOTEL AUTOMATION</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                Guest room management, keycard occupancy control, automated curtains, DND/MUR panels and personalised lighting scenes.
+              </p>
+            </div>
+          </article>
+
+          <!-- Panel 3: Hospital -->
+          <article class="group bg-surface-white border border-border-subtle rounded-sm overflow-hidden flex flex-col">
+            <div class="aspect-[3/4] overflow-hidden bg-warm-sand">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD02jge2p3AHg_3BeGAapxFRae0BOQQewG9bIOB5h-dL5yMDVFu6QvwSxSnOTAzJygw_rc1b4MVBkVoLrvVGF6WUiXxDK2ayxbsagve6TZ2DZ5tQ99pBsmOQqtIM-1CdO_-E_VlH6Bj9bQg8wcIQ30pZxCNFGB7L0ZJgvt0nXVAlaZUwTp8w_l7g4G-3ZhFk2_JZVQxD3F8_Xex3dSuV63c8sHHrVTsHukeHQZPSU9d55YB_G3nxQHlUfc" alt="Bright calm private healthcare suite with circadian warm-white lighting" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]" data-stitch-original-src="e461123c0e575521===../../images/sector_hospital.jpg">
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+              <span data-design-text-token="label-eyebrow" class="font-label text-label-eyebrow uppercase text-primary-text">HOSPITAL AUTOMATION</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                Touchless access, climate management, circadian lighting and intelligent security.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CUSTOMER TESTIMONIALS -->
+    <section id="testimonials" class="bg-surface-sage border-y border-border-subtle py-section-sm md:py-section-md reveal-section">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg md:px-gutter-2xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-2xl">
+          <div class="flex flex-col gap-gutter-sm max-w-xl">
+            <span data-design-text-token="label-eyebrow" class="font-label text-label-eyebrow uppercase text-primary-text">CLIENT EXPERIENCES</span>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Trusted by people who value intelligent living.
+            </h2>
+          </div>
+
+          <!-- Minimal Carousel Controls -->
+          <div class="flex items-center gap-gutter-sm">
+            <!-- COMPONENT: button-icon -->
+            <button id="testimonial-prev" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Previous testimonial" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-white text-on-surface border border-border-subtle hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+            </button>
+            <button id="testimonial-next" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Next testimonial" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-white text-on-surface border border-border-subtle hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Testimonial Slides -->
+        <div class="bg-surface-white border border-border-subtle rounded-sm p-gutter-xl md:p-gutter-2xl">
+          <div class="max-w-3xl">
+            <span class="font-display text-display-lg text-secondary leading-none select-none block mb-gutter-sm" aria-hidden="true">“</span>
+
+            <!-- Slide 1 -->
+            <blockquote data-testimonial-slide="0" class="flex flex-col gap-gutter-lg">
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface leading-relaxed">
+                Honestly, the best decision we made for our villa in Hosur. The automated entrance gate and night lighting scenes when we arrive home after dark are so convenient. Raghul and Tamilvanan explained everything patiently.
+              </p>
+              <footer class="flex items-center gap-gutter-md pt-gutter-sm border-t border-border-subtle">
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Soundarya Selvaraj</span>
+                <span class="text-secondary" aria-hidden="true">—</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Hosur</span>
+              </footer>
+            </blockquote>
+
+            <!-- Slide 2 -->
+            <blockquote data-testimonial-slide="1" hidden class="flex flex-col gap-gutter-lg">
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface leading-relaxed">
+                We got KNX touch switches and AC climate integration for our duplex home in Indiranagar. The team configured the ETS programming perfectly. Super responsive local support whenever we need tweaks.
+              </p>
+              <footer class="flex items-center gap-gutter-md pt-gutter-sm border-t border-border-subtle">
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Shivakumar Swamy</span>
+                <span class="text-secondary" aria-hidden="true">—</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Bengaluru</span>
+              </footer>
+            </blockquote>
+
+            <!-- Slide 3 -->
+            <blockquote data-testimonial-slide="2" hidden class="flex flex-col gap-gutter-lg">
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface leading-relaxed">
+                Installed smart locks, video door phone, and Edge-AI CCTV cameras. My family feels 100% secure whether we are at home or traveling outside Hosur. Highly recommend SmartNest!
+              </p>
+              <footer class="flex items-center gap-gutter-md pt-gutter-sm border-t border-border-subtle">
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Dr. Ananthakrishnan M.</span>
+                <span class="text-secondary" aria-hidden="true">—</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Hosur</span>
+              </footer>
+            </blockquote>
+          </div>
+
+          <!-- Slide Indicator -->
+          <div class="flex items-center gap-gutter-sm mt-gutter-xl" role="tablist" aria-label="Testimonial slides">
+            <button type="button" data-testimonial-dot="0" aria-label="Show testimonial 1" aria-selected="true" class="h-1.5 w-8 rounded-full bg-primary transition-colors duration-state-change"></button>
+            <button type="button" data-testimonial-dot="1" aria-label="Show testimonial 2" aria-selected="false" class="h-1.5 w-4 rounded-full bg-border-subtle hover:bg-secondary transition-colors duration-state-change"></button>
+            <button type="button" data-testimonial-dot="2" aria-label="Show testimonial 3" aria-selected="false" class="h-1.5 w-4 rounded-full bg-border-subtle hover:bg-secondary transition-colors duration-state-change"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. TECHNOLOGY PARTNERS -->
+    <section aria-label="Technology partners" class="bg-surface-white border-b border-border-subtle py-section-sm reveal-section">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg md:px-gutter-2xl">
+        <div class="text-center max-w-xl mx-auto mb-gutter-xl">
+          <span data-design-text-token="label-eyebrow" class="font-label text-label-eyebrow uppercase text-primary-text block mb-gutter-xs">11 CERTIFIED ECOSYSTEMS</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+            Connected through trusted innovation.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-px bg-border-subtle border border-border-subtle">
+          <div class="bg-surface-white py-gutter-lg px-gutter-md flex items-center justify-center">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tracking-widest text-on-surface">GVS</span>
+          </div>
+          <div class="bg-surface-white py-gutter-lg px-gutter-md flex items-center justify-center">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tracking-widest text-on-surface">GM</span>
+          </div>
+          <div class="bg-surface-white py-gutter-lg px-gutter-md flex items-center justify-center">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tracking-widest text-on-surface">LUMI</span>
+          </div>
+          <div class="bg-surface-white py-gutter-lg px-gutter-md flex items-center justify-center">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tracking-widest text-on-surface">ONETOUCH</span>
+          </div>
+          <div class="bg-surface-white py-gutter-lg px-gutter-md flex items-center justify-center">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tracking-widest text-on-surface">HIKVISION</span>
+          </div>
+          <div class="bg-surface-white py-gutter-lg px-gutter-md flex items-center justify-center">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tracking-widest text-on-surface">YALE</span>
+          </div>
+          <div class="bg-surface-white py-gutter-lg px-gutter-md flex items-center justify-center">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tracking-widest text-primary-text">KNX</span>
+          </div>
+          <div class="bg-surface-white py-gutter-lg px-gutter-md flex items-center justify-center col-span-1 sm:col-span-2 lg:col-span-2">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tracking-widest text-on-surface text-center">NAREEN ELECTRIC</span>
+          </div>
+          <div class="bg-surface-white py-gutter-lg px-gutter-md flex items-center justify-center">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tracking-widest text-on-surface">AJAX</span>
+          </div>
+          <div class="bg-surface-white py-gutter-lg px-gutter-md flex items-center justify-center">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tracking-widest text-on-surface">TUYA</span>
+          </div>
+          <div class="bg-surface-white py-gutter-lg px-gutter-md flex items-center justify-center">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tracking-widest text-on-surface">ARISS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FINAL CTA SECTION -->
+    <section id="consultation" class="bg-surface py-section-sm md:py-section-md reveal-section">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg md:px-gutter-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 bg-surface-white border border-border-subtle rounded-sm overflow-hidden">
+          <!-- Bright Villa Architectural Image -->
+          <div class="lg:col-span-7 aspect-[16/10] lg:aspect-auto overflow-hidden bg-warm-sand">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBiCXcKOeI9aEftx1tPuzDxEmov_6ZKwX1OmoShKbryEhC748k8trh-gsYLfBp8H9Kz886h9FbnHug5u5EZxYYlmjpuBK16ThG5Dvm1ArzTVzD23OacQiQlTALumjWTyxF0HXZJWxCjm5ewi1_sUvbNoxfWRgxnDXI7rhqlG5hz0dfEr3u0vcDw057toj03KDz995FDU86nvw-JzOcI4ohizL1fwGtStsP8jWHP9yizaJJLAA" alt="Bright modern white concrete and glass luxury villa with manicured lawn" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover hover:scale-[1.02]" data-stitch-original-src="1dd6e2166a069e23===../../images/cta_villa.jpg">
+          </div>
+
+          <!-- Clean White Editorial CTA Panel -->
+          <div class="lg:col-span-5 p-gutter-xl md:p-gutter-2xl flex flex-col justify-center gap-gutter-lg bg-surface-white">
+            <span data-design-text-token="label-eyebrow" class="font-label text-label-eyebrow uppercase text-primary-text">PRIVATE CONSULTATION</span>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Your space deserves to think smarter.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty">
+              Let’s bring intelligent technology and thoughtful design together to create a space that works beautifully around you.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <!-- COMPONENT: button-primary -->
+              <a href="mailto:smartnest5030@gmail.com?subject=SmartNest%20Consultation%20Request" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg px-gutter-lg py-3.5 rounded-sm transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Book Your Consultation</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="tel:+916384079529" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center bg-surface-white text-on-surface border border-border-subtle hover:border-primary hover:text-primary font-label text-label-lg px-gutter-lg py-3.5 rounded-sm transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Talk to Our Experts</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. FOOTER -->
+  <footer id="contact" class="bg-surface-white border-t border-border-subtle">
+    <div class="max-w-[1360px] mx-auto px-gutter-lg md:px-gutter-2xl py-section-sm">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-2xl border-b border-border-subtle">
+        <!-- Brand Column -->
+        <div class="md:col-span-4 flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg tracking-widest uppercase text-on-surface">SMARTNEST™</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-xs">
+            Intelligent living. Thoughtfully connected. Designing and configuring customised smart environments across Hosur and Bengaluru.
+          </p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-eyebrow" class="font-label text-label-eyebrow uppercase text-primary-text mb-gutter-xs">NAVIGATION</span>
+          <a href="#hero" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors duration-state-change">Home</a>
+          <a href="#solutions" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors duration-state-change">Smart Solutions</a>
+          <a href="#knx" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors duration-state-change">KNX Automation</a>
+          <a href="#commercial" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors duration-state-change">Commercial</a>
+          <a href="#testimonials" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors duration-state-change">About Us</a>
+          <a href="#contact" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors duration-state-change">Contact</a>
+        </div>
+
+        <!-- Services -->
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-eyebrow" class="font-label text-label-eyebrow uppercase text-primary-text mb-gutter-xs">SERVICES</span>
+          <a href="#solutions" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors duration-state-change">Smart Home Automation</a>
+          <a href="#solutions" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors duration-state-change">Security Solutions</a>
+          <a href="#solutions" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors duration-state-change">Gate Automation</a>
+          <a href="#commercial" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors duration-state-change">Commercial Automation</a>
+          <a href="#commercial" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors duration-state-change">Hospitality Automation</a>
+        </div>
+
+        <!-- Verified Direct Contact -->
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-eyebrow" class="font-label text-label-eyebrow uppercase text-primary-text mb-gutter-xs">DIRECT CONTACT</span>
+          <a href="tel:+916384079529" class="font-body text-body-sm text-on-surface hover:text-primary transition-colors duration-state-change tabular-nums">+91 63840 79529 / +91 96559 52225</a>
+          <a href="mailto:smartnest5030@gmail.com" class="font-body text-body-sm text-on-surface hover:text-primary transition-colors duration-state-change">smartnest5030@gmail.com</a>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Management: Raghul S &amp; Tamilvanan B</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Hosur · Bengaluru · India</p>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright & Social -->
+      <div class="pt-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+          © 2026 SmartNest™. All rights reserved. · Hosur &amp; Bengaluru, India
+        </p>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="https://www.smartnests.in/" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors duration-state-change">Instagram</a>
+          <a href="https://www.smartnests.in/" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors duration-state-change">LinkedIn</a>
+          <a href="https://wa.me/916384079529" target="_blank" rel="noopener noreferrer" class="font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors duration-state-change">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightweight Interactions: Mobile Menu, Testimonial Carousel, Scroll Reveal & Subtle Hero Parallax -->
+  <script>
+    (function () {
+      // 1. Mobile Navigation Toggle
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          var isOpen = !mobileMenu.hasAttribute('hidden');
+          if (isOpen) {
+            mobileMenu.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          } else {
+            mobileMenu.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          }
+        });
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 2. Testimonial Carousel
+      var slides = document.querySelectorAll('[data-testimonial-slide]');
+      var dots = document.querySelectorAll('[data-testimonial-dot]');
+      var prevBtn = document.getElementById('testimonial-prev');
+      var nextBtn = document.getElementById('testimonial-next');
+      var activeIndex = 0;
+
+      function showSlide(index) {
+        activeIndex = (index + slides.length) % slides.length;
+        slides.forEach(function (slide, idx) {
+          if (idx === activeIndex) {
+            slide.removeAttribute('hidden');
+          } else {
+            slide.setAttribute('hidden', '');
+          }
+        });
+        dots.forEach(function (dot, idx) {
+          var selected = idx === activeIndex;
+          dot.setAttribute('aria-selected', selected ? 'true' : 'false');
+          dot.className = selected
+            ? 'h-1.5 w-8 rounded-full bg-primary transition-colors duration-state-change'
+            : 'h-1.5 w-4 rounded-full bg-border-subtle hover:bg-secondary transition-colors duration-state-change';
+        });
+      }
+
+      if (prevBtn && nextBtn && slides.length > 0) {
+        prevBtn.addEventListener('click', function () { showSlide(activeIndex - 1); });
+        nextBtn.addEventListener('click', function () { showSlide(activeIndex + 1); });
+        dots.forEach(function (dot, idx) {
+          dot.addEventListener('click', function () { showSlide(idx); });
+        });
+      }
+
+      // 3. Subtle Hero Image Parallax (respecting reduced motion)
+      var heroImg = document.getElementById('hero-parallax-img');
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (heroImg && !reducedMotion) {
+        window.addEventListener('scroll', function () {
+          var y = Math.min(window.scrollY, 600);
+          heroImg.style.transform = 'translateY(' + (y * 0.04).toFixed(1) + 'px) scale(1.03)';
+        }, { passive: true });
+      }
+
+      // 4. Sticky header subtle elevation border check on scroll
+      var siteHeader = document.getElementById('site-header');
+      if (siteHeader) {
+        window.addEventListener('scroll', function () {
+          if (window.scrollY > 12) {
+            siteHeader.classList.add('border-secondary');
+          } else {
+            siteHeader.classList.remove('border-secondary');
+          }
+        }, { passive: true });
+      }
+    })();
+  </script>
+
+
+</body></html>
