@@ -7,7 +7,6 @@ const DURATION_MS = 7000;
 export const TestimonialCarousel: React.FC = () => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [progress, setProgress] = useState(0);
   const [userStopped, setUserStopped] = useState(false);
   const [manualPlay, setManualPlay] = useState(false);
   const [isInView, setIsInView] = useState(false);
@@ -22,6 +21,7 @@ export const TestimonialCarousel: React.FC = () => {
 
   const elapsedRef = useRef(0);
   const lastTickRef = useRef<number | null>(null);
+  const barRef = useRef<HTMLSpanElement | null>(null);
 
   const current = TESTIMONIALS[activeIndex];
 
@@ -59,8 +59,16 @@ export const TestimonialCarousel: React.FC = () => {
   const canPlay = !userStopped && (!reducedMotion || manualPlay);
   const isPlaying = canPlay && isInView && !isTabHidden;
 
-  // 7-second fill loop; preserves elapsedRef when leaving view or switching tabs
+  // 7-second GPU-only scaleX fill loop; zero React re-renders per frame
   useEffect(() => {
+    const syncBar = () => {
+      if (!barRef.current) return;
+      const ratio = Math.min(1, Math.max(0, elapsedRef.current / DURATION_MS));
+      barRef.current.style.transform = `scaleX(${ratio})`;
+    };
+
+    syncBar();
+
     if (!isPlaying) {
       lastTickRef.current = null;
       return;
@@ -75,13 +83,12 @@ export const TestimonialCarousel: React.FC = () => {
       lastTickRef.current = now;
 
       elapsedRef.current += delta;
-      const pct = Math.min(100, (elapsedRef.current / DURATION_MS) * 100);
-      setProgress(pct);
+      syncBar();
 
       if (elapsedRef.current >= DURATION_MS) {
         elapsedRef.current = 0;
         lastTickRef.current = null;
-        setProgress(0);
+        syncBar();
         setActiveIndex((prev) => (prev + 1) % TESTIMONIALS.length);
         return;
       }
@@ -96,7 +103,9 @@ export const TestimonialCarousel: React.FC = () => {
   const resetTimer = () => {
     elapsedRef.current = 0;
     lastTickRef.current = null;
-    setProgress(0);
+    if (barRef.current) {
+      barRef.current.style.transform = 'scaleX(0)';
+    }
   };
 
   const showPrev = () => {
@@ -244,9 +253,12 @@ export const TestimonialCarousel: React.FC = () => {
                   >
                     {selected && (
                       <span
+                        ref={barRef}
                         aria-hidden="true"
-                        className="absolute inset-y-0 left-0 rounded-full bg-primary"
-                        style={{ width: `${progress}%` }}
+                        className="absolute inset-0 origin-left rounded-full bg-primary will-change-transform"
+                        style={{
+                          transform: `scaleX(${Math.min(1, Math.max(0, elapsedRef.current / DURATION_MS))})`,
+                        }}
                       />
                     )}
                   </button>

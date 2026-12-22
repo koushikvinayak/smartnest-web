@@ -63,6 +63,7 @@ export const ArchitecturalImage: React.FC<ArchitecturalImageProps> = ({
       id={id}
       src={src}
       alt={alt}
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       style={style}

@@ -274,15 +274,125 @@
 /* Scroll reveal helper */
 .reveal-item {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translate3d(0, 18px, 0);
   transition:
-    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-item.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
+}
+
+/* Signature scroll transitions (pure GPU transform + opacity, zero layout thrash) */
+.anim-up,
+.anim-left,
+.anim-right,
+.anim-media,
+.anim-card {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-duration: 780ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anim-up {
+  transform: translate3d(0, 34px, 0);
+}
+
+.anim-left {
+  transform: translate3d(-30px, 22px, 0);
+}
+
+.anim-right {
+  transform: translate3d(30px, 22px, 0);
+}
+
+.anim-media {
+  transform: translate3d(0, 26px, 0) scale3d(1.05, 1.05, 1);
+  transition-duration: 920ms;
+}
+
+.anim-card {
+  transform: translate3d(0, 32px, 0) scale3d(0.96, 0.96, 1);
+  transition-duration: 760ms;
+}
+
+.anim-up.is-visible,
+.anim-left.is-visible,
+.anim-right.is-visible,
+.anim-media.is-visible,
+.anim-card.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+}
+
+/* Signature 3-card fan-out (stacked behind center, then fanned outward) */
+.anim-fan-card {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0) scale3d(0.96, 0.96, 1);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 880ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anim-fan-grid.is-visible .anim-fan-card {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+}
+
+.anim-fan-grid.is-visible .anim-fan-left {
+  transition-delay: 200ms;
+}
+
+.anim-fan-grid.is-visible .anim-fan-center {
+  transition-delay: 0ms;
+}
+
+.anim-fan-grid.is-visible .anim-fan-right {
+  transition-delay: 200ms;
+}
+
+@media (max-width: 767px) {
+  .anim-fan-grid.is-visible .anim-fan-left {
+    transition-delay: 0ms;
+  }
+  .anim-fan-grid.is-visible .anim-fan-center {
+    transition-delay: 110ms;
+  }
+  .anim-fan-grid.is-visible .anim-fan-right {
+    transition-delay: 220ms;
+  }
+}
+
+@media (min-width: 768px) {
+  .anim-fan-left {
+    z-index: 10;
+    transform: translate3d(calc(100% + 32px), 12px, 0) scale3d(0.94, 0.94, 1);
+  }
+  .anim-fan-center {
+    z-index: 20;
+    transform: translate3d(0, 32px, 0) scale3d(0.97, 0.97, 1);
+  }
+  .anim-fan-right {
+    z-index: 10;
+    transform: translate3d(calc(-100% - 32px), 12px, 0) scale3d(0.94, 0.94, 1);
+  }
+}
+
+/* Stagger delays */
+.anim-d1 {
+  transition-delay: 80ms;
+}
+.anim-d2 {
+  transition-delay: 160ms;
+}
+.anim-d3 {
+  transition-delay: 240ms;
+}
+.anim-d4 {
+  transition-delay: 320ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -304,7 +414,13 @@
     transform: none !important;
     clip-path: none !important;
   }
-  .reveal-item {
+  .reveal-item,
+  .anim-up,
+  .anim-left,
+  .anim-right,
+  .anim-media,
+  .anim-card,
+  .anim-fan-card {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;

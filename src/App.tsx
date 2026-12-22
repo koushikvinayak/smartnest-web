@@ -5,6 +5,7 @@ import { ArchitecturalImage } from './components/ArchitecturalImage';
 import { ConsultationModal } from './components/ConsultationModal';
 import { DetailModal, DetailModalContent } from './components/DetailModal';
 import { Header } from './components/Header';
+import { OpeningSequence } from './components/OpeningSequence';
 import { PartnerDetailPage } from './components/PartnerDetailPage';
 import { SectorArtwork } from './components/SectorArtwork';
 import { SolutionModelPage } from './components/SolutionModelPage';
@@ -67,7 +68,14 @@ export default function App() {
   const [activePartnerIndex, setActivePartnerIndex] = useState<number | null>(
     null
   );
-  const [heroParallaxY, setHeroParallaxY] = useState(0);
+  const [showOpening, setShowOpening] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    const prefersReduced =
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return false;
+    return parseHash(window.location.hash).page === 'home';
+  });
   const mainRef = useRef<HTMLElement>(null);
 
   const routeKey =
@@ -138,22 +146,6 @@ export default function App() {
     window.location.hash = normalized;
   };
 
-  // Subtle hero parallax (respecting prefers-reduced-motion)
-  useEffect(() => {
-    const prefersReduced =
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    const handleScroll = () => {
-      const y = Math.min(window.scrollY, 600);
-      setHeroParallaxY(y * 0.04);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   // Active nav scroll-spy and subtle reveal observer (re-runs on every route change)
   useEffect(() => {
     let navObserver: IntersectionObserver | null = null;
@@ -164,12 +156,13 @@ export default function App() {
             .filter((entry) => entry.isIntersecting)
             .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
           if (visible.length > 0) {
-            setActiveSection(visible[0].target.id);
+            const nextId = visible[0].target.id;
+            setActiveSection((prev) => (prev === nextId ? prev : nextId));
           }
         },
         {
           rootMargin: '-25% 0px -55% 0px',
-          threshold: [0.1, 0.25, 0.5],
+          threshold: 0.15,
         }
       );
 
@@ -180,7 +173,9 @@ export default function App() {
     }
 
     const revealElements = Array.from(
-      document.querySelectorAll('.reveal-item')
+      document.querySelectorAll(
+        '.reveal-item, .anim-up, .anim-left, .anim-right, .anim-media, .anim-card, .anim-fan-grid'
+      )
     );
     const revealObserver = new IntersectionObserver(
       (entries) => {
@@ -191,7 +186,7 @@ export default function App() {
           }
         });
       },
-      { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -36px 0px' }
     );
 
     const frame = window.requestAnimationFrame(() => {
@@ -230,17 +225,14 @@ export default function App() {
       : undefined;
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-surface font-body text-on-surface antialiased selection:bg-primary-tint selection:text-on-surface">
-      {/* Minimal Ivory Initial Loading Curtain */}
-      <div
-        aria-hidden="true"
-        className="intro-curtain pointer-events-none fixed inset-0 z-[100] flex flex-col items-center justify-center gap-gutter-sm bg-surface"
-      >
-        <span className="font-label text-label-lg uppercase tracking-widest text-on-surface">
-          SMARTNEST™
-        </span>
-        <span className="h-px w-10 bg-primary" />
-      </div>
+    <div className="min-h-screen overflow-x-clip bg-surface font-body text-on-surface antialiased selection:bg-primary-tint selection:text-on-surface">
+      {/* Cinematic Opening Sequence (homepage initial load only) */}
+      {showOpening && (
+        <OpeningSequence
+          heroImage={BRAND_IMAGES.heroVilla}
+          onComplete={() => setShowOpening(false)}
+        />
+      )}
 
       {/* Sticky Architectural Header */}
       <Header
@@ -362,14 +354,7 @@ export default function App() {
                     id="hero-parallax-img"
                     src={BRAND_IMAGES.heroVilla}
                     alt="Modern luxury smart villa overlooking the ocean with integrated architectural lighting"
-                    style={
-                      heroParallaxY > 0
-                        ? {
-                            transform: `translateY(${heroParallaxY.toFixed(1)}px) scale(1.03)`,
-                          }
-                        : undefined
-                    }
-                    className="intro-hero-image h-full w-full object-cover object-right will-change-transform"
+                    className="h-full w-full object-cover object-right"
                   />
                   <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-surface-white/25 to-transparent" />
                 </div>
@@ -418,12 +403,12 @@ export default function App() {
         {/* 6. SMART SOLUTIONS SECTION */}
         <section
           id="solutions"
-          className="reveal-item bg-surface py-section-sm md:py-section-md"
+          className="bg-surface py-section-sm md:py-section-md"
         >
           <div className="mx-auto max-w-[1360px] px-gutter-lg md:px-gutter-2xl">
             {/* Section Header */}
             <div className="mb-gutter-2xl grid grid-cols-1 items-end gap-gutter-lg lg:grid-cols-12">
-              <div className="flex flex-col gap-gutter-md lg:col-span-7">
+              <div className="anim-up flex flex-col gap-gutter-md lg:col-span-7">
                 <span className="font-label text-label-eyebrow uppercase text-primary-text">
                   INTELLIGENT SOLUTIONS
                 </span>
@@ -431,7 +416,7 @@ export default function App() {
                   Technology designed around the way you live.
                 </h2>
               </div>
-              <div className="lg:col-span-5">
+              <div className="anim-up anim-d2 lg:col-span-5">
                 <p className="text-pretty font-body text-body-lg text-on-surface-muted">
                   Every space is different. We bring lighting, climate, security
                   and connected systems together to create environments that
@@ -442,10 +427,12 @@ export default function App() {
 
             {/* Asymmetric Editorial Image Grid */}
             <div className="grid grid-cols-1 items-stretch gap-gutter-xl md:grid-cols-12">
-              {SOLUTIONS.map((solution) => (
+              {SOLUTIONS.map((solution, idx) => (
                 <article
                   key={solution.id}
-                  className={`${solution.colSpanClass} group flex flex-col overflow-hidden rounded-sm border border-border-subtle bg-surface-white transition-colors duration-state-change hover:border-primary/60`}
+                  className={`${solution.colSpanClass} ${
+                    idx % 2 === 0 ? 'anim-left' : 'anim-right anim-d1'
+                  } group flex flex-col overflow-hidden rounded-sm border border-border-subtle bg-surface-white transition-colors duration-state-change hover:border-primary/60`}
                 >
                   <button
                     type="button"
@@ -493,12 +480,12 @@ export default function App() {
         {/* 7. KNX FEATURE SECTION */}
         <section
           id="knx"
-          className="reveal-item border-y border-border-subtle bg-surface-white py-section-sm md:py-section-md"
+          className="border-y border-border-subtle bg-surface-white py-section-sm md:py-section-md"
         >
           <div className="mx-auto max-w-[1360px] px-gutter-lg md:px-gutter-2xl">
             <div className="grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12 lg:gap-gutter-2xl">
               {/* Architectural Photo */}
-              <div className="lg:col-span-6">
+              <div className="anim-media lg:col-span-6">
                 <div className="aspect-[4/3] overflow-hidden rounded-sm border border-border-subtle bg-warm-sand">
                   <ArchitecturalImage
                     src={BRAND_IMAGES.knxFeature}
@@ -510,7 +497,7 @@ export default function App() {
 
               {/* Editorial Content */}
               <div className="flex flex-col gap-gutter-lg lg:col-span-6 lg:pl-gutter-lg">
-                <div className="flex flex-col gap-gutter-sm border-l border-secondary pl-gutter-lg">
+                <div className="anim-up flex flex-col gap-gutter-sm border-l border-secondary pl-gutter-lg">
                   <span className="font-label text-label-eyebrow uppercase text-primary-text">
                     THE GLOBAL STANDARD FOR INTELLIGENT BUILDINGS
                   </span>
@@ -519,14 +506,14 @@ export default function App() {
                   </h2>
                 </div>
 
-                <p className="text-pretty font-body text-body-lg text-on-surface-muted">
+                <p className="anim-up anim-d1 text-pretty font-body text-body-lg text-on-surface-muted">
                   Powered by the KNX open standard, SmartNest brings together
                   lighting, climate, shading, security and energy management into
                   one intelligent environment.
                 </p>
 
                 {/* Feature List */}
-                <ul className="divide-y divide-border-subtle border-y border-border-subtle">
+                <ul className="anim-up anim-d2 divide-y divide-border-subtle border-y border-border-subtle">
                   {KNX_FEATURES.map((feature) => (
                     <li
                       key={feature}
@@ -549,7 +536,7 @@ export default function App() {
                   ))}
                 </ul>
 
-                <div className="pt-gutter-xs">
+                <div className="anim-up anim-d3 pt-gutter-xs">
                   <button
                     type="button"
                     onClick={() => setDetailContent({ type: 'knx' })}
@@ -570,10 +557,10 @@ export default function App() {
         {/* 8. COMMERCIAL AND HOSPITALITY SOLUTIONS */}
         <section
           id="sectors"
-          className="reveal-item bg-surface py-section-sm md:py-section-md"
+          className="bg-surface py-section-sm md:py-section-md"
         >
           <div className="mx-auto max-w-[1360px] px-gutter-lg md:px-gutter-2xl">
-            <div className="mb-gutter-2xl flex max-w-2xl flex-col gap-gutter-sm">
+            <div className="anim-up mb-gutter-2xl flex max-w-2xl flex-col gap-gutter-sm">
               <span className="font-label text-label-eyebrow uppercase text-primary-text">
                 BEYOND RESIDENTIAL
               </span>
@@ -582,11 +569,18 @@ export default function App() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 items-stretch gap-gutter-xl md:grid-cols-3">
-              {SECTORS.map((sector) => (
+            <div className="anim-fan-grid grid grid-cols-1 items-stretch gap-gutter-xl md:grid-cols-3">
+              {SECTORS.map((sector, idx) => {
+                const fanClass =
+                  idx === 0
+                    ? 'anim-fan-left'
+                    : idx === 1
+                      ? 'anim-fan-center'
+                      : 'anim-fan-right';
+                return (
                 <article
                   key={sector.id}
-                  className="group flex flex-col overflow-hidden rounded-sm border border-border-subtle bg-surface-white transition-colors duration-state-change hover:border-primary/60"
+                  className={`anim-fan-card ${fanClass} group relative flex flex-col overflow-hidden rounded-sm border border-border-subtle bg-surface-white transition-colors duration-state-change hover:border-primary/60`}
                 >
                   <button
                     type="button"
@@ -627,7 +621,8 @@ export default function App() {
                     </div>
                   </button>
                 </article>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
@@ -636,10 +631,10 @@ export default function App() {
         <section
           id="partners"
           aria-label="Technology partners"
-          className="reveal-item border-t border-border-subtle bg-surface-white py-section-sm"
+          className="border-t border-border-subtle bg-surface-white py-section-sm"
         >
           <div className="mx-auto max-w-[1360px] px-gutter-lg md:px-gutter-2xl">
-            <div className="mx-auto mb-gutter-xl max-w-xl text-center">
+            <div className="anim-up mx-auto mb-gutter-xl max-w-xl text-center">
               <span className="mb-gutter-xs block font-label text-label-eyebrow uppercase text-primary-text">
                 11 CERTIFIED ECOSYSTEMS
               </span>
@@ -648,7 +643,7 @@ export default function App() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-2 gap-px border border-border-subtle bg-border-subtle sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+            <div className="anim-card anim-d1 grid grid-cols-2 gap-px border border-border-subtle bg-border-subtle sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
               {PARTNERS.map((partner, idx) => {
                 const isSelected = activePartnerIndex === idx;
                 return (
@@ -701,9 +696,9 @@ export default function App() {
         {/* 10. CLIENT REVIEWS */}
         <section
           id="reviews"
-          className="reveal-item border-y border-border-subtle bg-surface-sage py-section-sm md:py-section-md"
+          className="border-y border-border-subtle bg-surface-sage py-section-sm md:py-section-md"
         >
-          <div className="mx-auto max-w-[1360px] px-gutter-lg md:px-gutter-2xl">
+          <div className="anim-card mx-auto max-w-[1360px] px-gutter-lg md:px-gutter-2xl">
             <TestimonialCarousel />
           </div>
         </section>
@@ -711,12 +706,12 @@ export default function App() {
         {/* 11. FINAL CTA SECTION */}
         <section
           id="consultation"
-          className="reveal-item bg-surface py-section-sm md:py-section-md"
+          className="bg-surface py-section-sm md:py-section-md"
         >
           <div className="mx-auto max-w-[1360px] px-gutter-lg md:px-gutter-2xl">
             <div className="grid grid-cols-1 overflow-hidden rounded-sm border border-border-subtle bg-surface-white lg:grid-cols-12">
               {/* Bright Villa Architectural Image */}
-              <div className="aspect-[16/10] overflow-hidden bg-warm-sand lg:col-span-7 lg:aspect-auto">
+              <div className="anim-media aspect-[16/10] overflow-hidden bg-warm-sand lg:col-span-7 lg:aspect-auto">
                 <ArchitecturalImage
                   src={BRAND_IMAGES.ctaVilla}
                   alt="Bright modern white concrete and glass luxury villa with manicured lawn"
@@ -725,7 +720,7 @@ export default function App() {
               </div>
 
               {/* Clean White Editorial CTA Panel */}
-              <div className="flex flex-col justify-center gap-gutter-lg bg-surface-white p-gutter-xl md:p-gutter-2xl lg:col-span-5">
+              <div className="anim-up anim-d2 flex flex-col justify-center gap-gutter-lg bg-surface-white p-gutter-xl md:p-gutter-2xl lg:col-span-5">
                 <span className="font-label text-label-eyebrow uppercase text-primary-text">
                   PRIVATE CONSULTATION
                 </span>

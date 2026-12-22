@@ -43,7 +43,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header
       id="site-header"
-      className={`intro-header sticky top-0 z-50 border-b bg-surface-white/95 backdrop-blur-sm transition-colors duration-state-change ease-state-change ${
+      className={`intro-header sticky top-0 z-50 border-b bg-surface-white/98 transition-colors duration-state-change ease-state-change ${
         scrolled ? 'border-secondary/60' : 'border-border-subtle'
       }`}
     >
