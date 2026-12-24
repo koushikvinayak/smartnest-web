@@ -25,7 +25,6 @@ interface DetailModalProps {
 export const DetailModal: React.FC<DetailModalProps> = ({
   content,
   onClose,
-  onBookForTopic,
 }) => {
   const [activeKnxTab, setActiveKnxTab] = useState(KNX_LAYERS[0].id);
 
@@ -205,22 +204,22 @@ export const DetailModal: React.FC<DetailModalProps> = ({
                 >
                   Close
                 </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    onBookForTopic(
-                      content.data.id === 'commercial'
-                        ? 'Commercial Automation'
-                        : content.data.id === 'hotel'
-                        ? 'Hotel / Hospitality'
-                        : 'Hospital / Healthcare'
-                    )
-                  }
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-sm bg-primary px-gutter-lg py-3 font-label text-label-lg text-on-primary transition-colors hover:bg-primary-hover"
+                <a
+                  href={`#sectors/${
+                    content.data.id === 'commercial'
+                      ? 'commercial'
+                      : content.data.id === 'hospital'
+                      ? 'hospital'
+                      : content.data.id === 'hotel'
+                      ? 'hotel'
+                      : 'house'
+                  }`}
+                  onClick={onClose}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-sm bg-primary px-gutter-lg py-3 font-label text-label-lg text-on-primary transition-colors hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
-                  <span>Discuss This Sector</span>
+                  <span>View detailed working model</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
+                </a>
               </div>
             </div>
           </div>

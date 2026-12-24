@@ -5,13 +5,16 @@ interface HeaderProps {
   activeSection: string;
   onBookConsultation: () => void;
   onNavigate?: (hash: string) => void;
+  hideLogo?: boolean;
 }
+
+const BRAND_LOGO_SRC = '/assets/smartnest-logo-circle.png';
 
 const NAV_LINKS = [
   { id: 'hero', label: 'Home', href: '#hero' },
-  { id: 'solutions', label: 'Smart Solutions', href: '#solutions' },
   { id: 'knx', label: 'KNX Automation', href: '#knx' },
-  { id: 'sectors', label: 'Commercial', href: '#sectors' },
+  { id: 'solutions', label: 'Smart Solutions', href: '#solutions' },
+  { id: 'home-theatre', label: 'Home Theatre', href: '#home-theatre' },
   { id: 'about', label: 'About Us', href: '#about' },
 ];
 
@@ -19,6 +22,7 @@ export const Header: React.FC<HeaderProps> = ({
   activeSection,
   onBookConsultation,
   onNavigate,
+  hideLogo = false,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -54,31 +58,16 @@ export const Header: React.FC<HeaderProps> = ({
           onClick={(e) => handleLinkClick(e, '#hero')}
           className="flex shrink-0 items-center gap-3 rounded-xs text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
         >
-          <svg
-            width="26"
-            height="26"
-            viewBox="0 0 28 28"
-            fill="none"
-            aria-hidden="true"
-            className="shrink-0 text-primary"
-          >
-            <rect
-              x="1.5"
-              y="1.5"
-              width="25"
-              height="25"
-              rx="2"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            />
-            <path
-              d="M8 19V11.5L14 7L20 11.5V19"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="square"
-            />
-            <circle cx="14" cy="14.5" r="2" fill="currentColor" />
-          </svg>
+          <img
+            id="header-brand-logo"
+            src={BRAND_LOGO_SRC}
+            alt="SmartNest logo"
+            width={40}
+            height={40}
+            decoding="async"
+            className="h-10 w-10 shrink-0 rounded-full object-contain transition-opacity duration-200"
+            style={{ opacity: hideLogo ? 0 : 1 }}
+          />
           <span className="whitespace-nowrap font-label text-label-lg uppercase tracking-widest text-on-surface">
             SMARTNEST™
           </span>

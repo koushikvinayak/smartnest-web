@@ -1,27 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  /* Color Palette */
-  --color-primary: #b59a70;
-  --color-on-primary: #24221f;
-  --color-primary-hover: #a3885e;
-  --color-primary-text: #735d3a;
-  --color-primary-tint: #f4efe6;
-  --color-on-primary-tint: #24221f;
-  --color-secondary: #9a9286;
-  --color-on-secondary: #24221f;
-  --color-warm-sand: #e8e2d8;
-  --color-on-warm-sand: #24221f;
-  --color-surface: #f8f6f1;
+  /* Color Palette — SmartNest Modern Technology Experiment */
+  --color-primary: #087e8b;
+  --color-on-primary: #ffffff;
+  --color-primary-hover: #066670;
+  --color-primary-text: #066670;
+  --color-primary-tint: #eaf4f4;
+  --color-on-primary-tint: #102a43;
+  --color-secondary: #d9a441;
+  --color-on-secondary: #102a43;
+  --color-accent-gold: #d9a441;
+  --color-navy: #102a43;
+  --color-warm-sand: #eaf4f4;
+  --color-on-warm-sand: #102a43;
+  --color-surface: #eaf4f4;
   --color-surface-white: #ffffff;
-  --color-surface-sage: #f3efe7;
-  --color-on-surface: #24221f;
-  --color-on-surface-muted: #6b645b;
-  --color-border-subtle: #e8e2d8;
-  --color-outline: #9a9286;
+  --color-surface-sage: #eaf4f4;
+  --color-on-surface: #102a43;
+  --color-on-surface-muted: #253746;
+  --color-border-subtle: #d3e5e6;
+  --color-outline: #6c8496;
   --color-error: #ba1a1a;
   --color-on-error: #ffffff;
-  --color-success: #24221f;
+  --color-success: #087e8b;
   --color-on-success: #ffffff;
 
   /* Border Radius */
@@ -263,12 +265,51 @@
   animation: heroFadeUp 420ms cubic-bezier(0.22, 1, 0.36, 1) 1140ms both;
 }
 
+/* Sub-page hero choreography — identical keyframes & easing to homepage hero,
+   timed immediately (no homepage opening-curtain wait) for crisp route transitions */
+.page-eyebrow {
+  animation: heroFadeUp 460ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+}
+
+.page-line-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.page-line-inner {
+  display: block;
+  animation: heroLineUp 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-line-1 {
+  animation-delay: 80ms;
+}
+.page-line-2 {
+  animation-delay: 180ms;
+}
+
+.page-desc {
+  animation: heroFadeUp 480ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+}
+
+.page-cta-1 {
+  animation: heroFadeUp 440ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+}
+
+.page-cta-2 {
+  animation: heroFadeUp 440ms cubic-bezier(0.22, 1, 0.36, 1) 380ms both;
+}
+
+.page-stage-reveal {
+  animation: heroImageReveal 760ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
 .modal-backdrop {
   animation: modalFadeIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .modal-panel {
-  animation: modalSlideUp 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: modalSlideUp 240ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 /* Scroll reveal helper */
@@ -407,6 +448,12 @@
   .intro-cta-1,
   .intro-cta-2,
   .intro-trust,
+  .page-eyebrow,
+  .page-line-inner,
+  .page-desc,
+  .page-cta-1,
+  .page-cta-2,
+  .page-stage-reveal,
   .modal-backdrop,
   .modal-panel {
     animation: none !important;

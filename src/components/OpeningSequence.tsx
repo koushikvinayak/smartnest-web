@@ -1,24 +1,36 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-type IntroPhase = 'initial' | 'reveal' | 'split' | 'expand' | 'fade' | 'done';
+type IntroPhase = 'initial' | 'reveal' | 'split' | 'expand' | 'dock' | 'handoff' | 'done';
 
 interface OpeningSequenceProps {
-  heroImage: string;
+  logoSrc: string;
+  onDock?: () => void;
   onComplete?: () => void;
+}
+
+interface DockTarget {
+  dx: number;
+  dy: number;
+  scale: number;
 }
 
 const USE_IS_MOBILE_QUERY = '(max-width: 639px)';
 
 export const OpeningSequence: React.FC<OpeningSequenceProps> = ({
-  heroImage,
+  logoSrc,
+  onDock,
   onComplete,
 }) => {
   const [phase, setPhase] = useState<IntroPhase>('initial');
+  const [dockTarget, setDockTarget] = useState<DockTarget | null>(null);
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia
       ? window.matchMedia(USE_IS_MOBILE_QUERY).matches
       : false
   );
+
+  const onDockRef = useRef(onDock);
+  onDockRef.current = onDock;
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
 
@@ -31,36 +43,82 @@ export const OpeningSequence: React.FC<OpeningSequenceProps> = ({
     return () => mq.removeEventListener?.('change', onChange);
   }, []);
 
+  // Size logo so it fits comfortably between horizontal SMART and NEST on both desktop and mobile
+  const getBaseSize = () => {
+    if (typeof window === 'undefined') return isMobile ? 140 : 240;
+    if (window.matchMedia?.(USE_IS_MOBILE_QUERY).matches) {
+      return Math.min(152, Math.round(window.innerWidth * 0.36));
+    }
+    return Math.min(256, Math.round(Math.min(window.innerWidth * 0.22, window.innerHeight * 0.3)));
+  };
+
+  const baseSize = getBaseSize();
+  // Exact outer radius of the circular SmartNest logo so the opening circle matches it 1:1
+  const portalRadius = baseSize / 2;
+
+  const measureDockTarget = (currentBaseSize: number): DockTarget => {
+    const targetEl = document.getElementById('header-brand-logo');
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    if (!targetEl) {
+      return { dx: -vw * 0.38, dy: -vh * 0.44, scale: 40 / currentBaseSize };
+    }
+    const rect = targetEl.getBoundingClientRect();
+    const targetCenterX = rect.left + rect.width / 2;
+    const targetCenterY = rect.top + rect.height / 2;
+    return {
+      dx: targetCenterX - vw / 2,
+      dy: targetCenterY - vh / 2,
+      scale: rect.width / currentBaseSize,
+    };
+  };
+
   useEffect(() => {
     let cancelled = false;
     const timers: number[] = [];
     let raf2 = 0;
 
-    // Pre-decode hero photo so the portal reveal never drops frames
+    // Pre-decode emblem logo so the circular reveal and dock glide stay smooth
     const preloader = new Image();
-    preloader.src = heroImage;
+    preloader.src = logoSrc;
     preloader.decode?.().catch(() => {});
 
-    // Double rAF guarantees the masked initial state paints before animating up
+    // Double rAF guarantees initial masked state paints before animating up
     const raf1 = window.requestAnimationFrame(() => {
       raf2 = window.requestAnimationFrame(() => {
         if (!cancelled) setPhase('reveal');
       });
     });
 
-    // Unhurried, velvety pacing (~4.8s total):
-    // 0.00–1.25s: stacked serif wordmark glides up smoothly from masks
-    // 1.25–2.55s: warm-sand shutters glide apart revealing the framed villa
-    // 2.75–3.90s: brief refined hold, then full-viewport expansion
-    // 3.85–4.75s: long smooth cross-fade into the live SmartNest homepage
-    timers.push(window.setTimeout(() => setPhase('split'), 1250));
-    timers.push(window.setTimeout(() => setPhase('expand'), 2750));
-    timers.push(window.setTimeout(() => setPhase('fade'), 3850));
+    // Calm, unhurried horizontal wordmark + exact-logo circle reveal (~6.55s total):
+    // 0.00–1.45s: horizontal "SMART  NEST" glides smoothly up on warm-sand backdrop
+    // 1.45–3.35s: circle expands automatically from center to the exact logo size while words part horizontally
+    // 3.35–4.85s: circle opens across the full viewport & words fade off while logo zooms forward
+    // 4.85–6.30s: backdrop fades revealing homepage while logo glides into left side of SMARTNEST™
+    // 6.30–6.55s: seamless cross-fade handoff to the live header logo
+    timers.push(window.setTimeout(() => setPhase('split'), 1450));
+    timers.push(window.setTimeout(() => setPhase('expand'), 3350));
     timers.push(
       window.setTimeout(() => {
+        if (cancelled) return;
+        const sizeNow = getBaseSize();
+        setDockTarget(measureDockTarget(sizeNow));
+        setPhase('dock');
+      }, 4850)
+    );
+    timers.push(
+      window.setTimeout(() => {
+        if (cancelled) return;
+        onDockRef.current?.();
+        setPhase('handoff');
+      }, 6300)
+    );
+    timers.push(
+      window.setTimeout(() => {
+        if (cancelled) return;
         setPhase('done');
         onCompleteRef.current?.();
-      }, 4800)
+      }, 6560)
     );
 
     return () => {
@@ -69,74 +127,76 @@ export const OpeningSequence: React.FC<OpeningSequenceProps> = ({
       if (raf2) window.cancelAnimationFrame(raf2);
       timers.forEach((id) => window.clearTimeout(id));
     };
-  }, [heroImage]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [logoSrc]);
 
   if (phase === 'done') return null;
 
-  // Shutter offsets using pure GPU translate3d() — zero clip-path repaints!
-  const halfOpenX = isMobile ? '23vw' : '14vw';
-  const halfOpenY = isMobile ? '11vh' : '17vh';
-
   const isClosed = phase === 'initial' || phase === 'reveal';
   const isSplit = phase === 'split';
+  const isDocking = phase === 'dock' || phase === 'handoff';
 
-  const shutterTransition = isSplit
-    ? 'transform 1250ms cubic-bezier(0.65, 0, 0.35, 1)'
-    : 'transform 1150ms cubic-bezier(0.65, 0, 0.35, 1)';
-
-  const topTransform = isClosed
-    ? 'translate3d(0, 0, 0)'
+  // Circle expands automatically from 0px between SMART and NEST to the exact outer size of the logo
+  const portalClipPath = isClosed
+    ? 'circle(0px at 50% 50%)'
     : isSplit
-      ? `translate3d(0, -${halfOpenY}, 0)`
-      : 'translate3d(0, -52vh, 0)';
+      ? `circle(${portalRadius}px at 50% 50%)`
+      : 'circle(85vmax at 50% 50%)';
 
-  const bottomTransform = isClosed
-    ? 'translate3d(0, 0, 0)'
-    : isSplit
-      ? `translate3d(0, ${halfOpenY}, 0)`
-      : 'translate3d(0, 52vh, 0)';
+  const portalClipTransition = isSplit
+    ? 'clip-path 1700ms cubic-bezier(0.65, 0, 0.35, 1)'
+    : 'clip-path 1450ms cubic-bezier(0.65, 0, 0.35, 1)';
 
-  const leftTransform = isClosed
-    ? 'translate3d(0, 0, 0)'
-    : isSplit
-      ? `translate3d(-${halfOpenX}, 0, 0)`
-      : 'translate3d(-52vw, 0, 0)';
+  const sandOpacity = isDocking ? 0 : 1;
+  const ivoryOpacity = isDocking ? 0 : 1;
 
-  const rightTransform = isClosed
-    ? 'translate3d(0, 0, 0)'
-    : isSplit
-      ? `translate3d(${halfOpenX}, 0, 0)`
-      : 'translate3d(52vw, 0, 0)';
+  // Circular SmartNest logo scales naturally inside the exact-size circle -> zooms -> docks into header
+  let logoTransform = 'translate3d(-50%, -50%, 0) scale3d(1, 1, 1)';
+  let logoOpacity = 1;
+  let logoTransition = 'transform 1600ms cubic-bezier(0.22, 1, 0.36, 1)';
 
-  const photoScale = isClosed ? 1.12 : isSplit ? 1.05 : 1;
+  if (phase === 'expand') {
+    logoTransform = 'translate3d(-50%, -50%, 0) scale3d(1.24, 1.24, 1)';
+    logoTransition = 'transform 1450ms cubic-bezier(0.22, 1, 0.36, 1)';
+  } else if (phase === 'dock') {
+    const t = dockTarget ?? { dx: 0, dy: 0, scale: 40 / baseSize };
+    logoTransform = `translate3d(calc(-50% + ${t.dx}px), calc(-50% + ${t.dy}px), 0) scale3d(${t.scale}, ${t.scale}, 1)`;
+    logoTransition = 'transform 1400ms cubic-bezier(0.65, 0, 0.35, 1)';
+  } else if (phase === 'handoff') {
+    const t = dockTarget ?? { dx: 0, dy: 0, scale: 40 / baseSize };
+    logoTransform = `translate3d(calc(-50% + ${t.dx}px), calc(-50% + ${t.dy}px), 0) scale3d(${t.scale}, ${t.scale}, 1)`;
+    logoOpacity = 0;
+    logoTransition = 'opacity 220ms ease';
+  }
 
-  // Left word ("SMART") anchored at top-1/2 left-1/2; glides to upper-left of window
+  // Horizontal side-by-side layout on exact center baseline (-50%)
+  const closedGapHalf = isMobile ? 5 : 10;
+  const splitGap = isMobile ? 14 : 32;
+  const wordSplitOffset = portalRadius + splitGap;
+
+  // "SMART" sits horizontally on the left -> glides left as the circular logo opens between the words
   const leftWordTransform = isClosed
-    ? 'translate3d(-50%, calc(-50% - 0.5em), 0)'
+    ? `translate3d(calc(-100% - ${closedGapHalf}px), -50%, 0)`
     : isSplit
-      ? isMobile
-        ? 'translate3d(calc(-100% - 23vw - 10px), calc(-50% - 0.34em), 0)'
-        : 'translate3d(calc(-100% - 14vw - 24px), calc(-50% - 0.28em), 0)'
-      : 'translate3d(calc(-100% - 56vw), calc(-50% - 0.28em), 0)';
+      ? `translate3d(calc(-100% - ${wordSplitOffset}px), -50%, 0)`
+      : 'translate3d(calc(-100% - 56vw), -50%, 0)';
 
-  // Right word ("NEST") anchored at top-1/2 left-1/2; glides to lower-right of window
+  // "NEST" sits horizontally on the right -> glides right as the circular logo opens between the words
   const rightWordTransform = isClosed
-    ? 'translate3d(-50%, calc(-50% + 0.5em), 0)'
+    ? `translate3d(${closedGapHalf}px, -50%, 0)`
     : isSplit
-      ? isMobile
-        ? 'translate3d(calc(23vw + 10px), calc(-50% + 0.34em), 0)'
-        : 'translate3d(calc(14vw + 24px), calc(-50% + 0.28em), 0)'
-      : 'translate3d(56vw, calc(-50% + 0.28em), 0)';
+      ? `translate3d(${wordSplitOffset}px, -50%, 0)`
+      : 'translate3d(56vw, -50%, 0)';
 
-  const wordsOpacity = phase === 'expand' || phase === 'fade' ? 0 : 1;
+  const wordsOpacity = phase === 'expand' || isDocking ? 0 : 1;
   const wordTransition = isSplit
-    ? 'transform 1250ms cubic-bezier(0.65, 0, 0.35, 1), opacity 500ms ease'
-    : 'transform 1050ms cubic-bezier(0.65, 0, 0.35, 1), opacity 600ms cubic-bezier(0.22, 1, 0.36, 1)';
+    ? 'transform 1700ms cubic-bezier(0.65, 0, 0.35, 1), opacity 600ms ease'
+    : 'transform 1400ms cubic-bezier(0.65, 0, 0.35, 1), opacity 650ms cubic-bezier(0.22, 1, 0.36, 1)';
 
   const revealInnerStyle = (delayMs: number): React.CSSProperties => ({
     transform:
       phase === 'initial' ? 'translate3d(0, 112%, 0)' : 'translate3d(0, 0%, 0)',
-    transition: `transform 920ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms`,
+    transition: `transform 1150ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms`,
     willChange: 'transform',
   });
 
@@ -144,67 +204,66 @@ export const OpeningSequence: React.FC<OpeningSequenceProps> = ({
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[100] overflow-hidden"
-      style={{
-        opacity: phase === 'fade' ? 0 : 1,
-        transition: 'opacity 900ms cubic-bezier(0.22, 1, 0.36, 1)',
-        willChange: 'opacity',
-      }}
     >
-      {/* Full-screen hero photograph on its own GPU layer (never re-clipped) */}
-      <div className="fixed inset-0 bg-[#24221f]">
+      {/* Soft Blue opening canvas behind the expanding circle */}
+      <div
+        className="fixed inset-0 z-0 bg-[#eaf4f4]"
+        style={{
+          opacity: sandOpacity,
+          transition: 'opacity 950ms cubic-bezier(0.22, 1, 0.36, 1)',
+          willChange: 'opacity',
+        }}
+      />
+
+      {/* Automatically expanding circular portal matching the exact size of the logo */}
+      <div
+        className="fixed inset-0 z-10 overflow-hidden"
+        style={{
+          clipPath: portalClipPath,
+          transition: portalClipTransition,
+          willChange: 'clip-path',
+        }}
+      >
+        {/* Pure White surface revealed when the circle expands past the logo */}
+        <div
+          className="fixed inset-0 bg-[#ffffff]"
+          style={{
+            opacity: ivoryOpacity,
+            transition: 'opacity 1250ms cubic-bezier(0.22, 1, 0.36, 1)',
+            willChange: 'opacity',
+          }}
+        />
+
+        {/* Circular SmartNest emblem logo — exact fit inside the portal circle -> zooms -> docks into header */}
         <img
-          src={heroImage}
+          src={logoSrc}
           alt=""
+          width={baseSize}
+          height={baseSize}
           decoding="async"
           fetchPriority="high"
-          className="h-full w-full object-cover object-center"
+          className="fixed top-1/2 left-1/2 rounded-full object-contain"
           style={{
-            transform: `scale3d(${photoScale}, ${photoScale}, 1)`,
-            transition: 'transform 1400ms cubic-bezier(0.22, 1, 0.36, 1)',
-            willChange: 'transform',
+            width: `${baseSize}px`,
+            height: `${baseSize}px`,
+            transform: logoTransform,
+            opacity: logoOpacity,
+            transition: logoTransition,
+            filter:
+              phase === 'expand'
+                ? 'drop-shadow(0 22px 44px rgba(16, 24, 32, 0.24))'
+                : 'none',
+            willChange: 'transform, opacity',
+            transformOrigin: 'center center',
           }}
         />
       </div>
 
-      {/* Four pure-GPU warm-sand shutters (+2px overlap prevents hairline seams) */}
+      {/* Horizontal left serif word ("SMART") */}
       <div
-        className="fixed inset-x-0 top-0 z-10 h-[calc(50%+2px)] bg-[#dfd7c9]"
+        className="fixed top-1/2 left-1/2 z-20 select-none whitespace-nowrap font-display font-medium uppercase leading-[0.9] tracking-[0.04em] text-[#102a43]"
         style={{
-          transform: topTransform,
-          transition: shutterTransition,
-          willChange: 'transform',
-        }}
-      />
-      <div
-        className="fixed inset-x-0 bottom-0 z-10 h-[calc(50%+2px)] bg-[#dfd7c9]"
-        style={{
-          transform: bottomTransform,
-          transition: shutterTransition,
-          willChange: 'transform',
-        }}
-      />
-      <div
-        className="fixed inset-y-0 left-0 z-10 w-[calc(50%+2px)] bg-[#dfd7c9]"
-        style={{
-          transform: leftTransform,
-          transition: shutterTransition,
-          willChange: 'transform',
-        }}
-      />
-      <div
-        className="fixed inset-y-0 right-0 z-10 w-[calc(50%+2px)] bg-[#dfd7c9]"
-        style={{
-          transform: rightTransform,
-          transition: shutterTransition,
-          willChange: 'transform',
-        }}
-      />
-
-      {/* Upper-left split serif word */}
-      <div
-        className="fixed top-1/2 left-1/2 z-20 select-none font-display font-medium uppercase leading-[0.9] tracking-[0.04em] text-[#1a1816]"
-        style={{
-          fontSize: isMobile ? '1.35rem' : 'clamp(2rem, 3.8vw, 3.4rem)',
+          fontSize: isMobile ? '1.25rem' : 'clamp(2rem, 3.8vw, 3.4rem)',
           transform: leftWordTransform,
           opacity: wordsOpacity,
           transition: wordTransition,
@@ -218,11 +277,11 @@ export const OpeningSequence: React.FC<OpeningSequenceProps> = ({
         </span>
       </div>
 
-      {/* Lower-right split serif word */}
+      {/* Horizontal right serif word ("NEST") */}
       <div
-        className="fixed top-1/2 left-1/2 z-20 select-none font-display font-medium uppercase leading-[0.9] tracking-[0.04em] text-[#1a1816]"
+        className="fixed top-1/2 left-1/2 z-20 select-none whitespace-nowrap font-display font-medium uppercase leading-[0.9] tracking-[0.04em] text-[#102a43]"
         style={{
-          fontSize: isMobile ? '1.35rem' : 'clamp(2rem, 3.8vw, 3.4rem)',
+          fontSize: isMobile ? '1.25rem' : 'clamp(2rem, 3.8vw, 3.4rem)',
           transform: rightWordTransform,
           opacity: wordsOpacity,
           transition: wordTransition,

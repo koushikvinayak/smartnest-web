@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, Mail, MessageSquare, X } from 'lucide-react';
+import { ArrowLeft, Mail, MessageCircle, X } from 'lucide-react';
 import { CONTACT_INFO } from '../data/smartnestData';
 
 interface AboutPageProps {
@@ -28,7 +28,7 @@ const SERVICES = [
   'Home Theatre',
 ];
 
-const HOME_THEATRE_POINTS = [
+const HOME_THEATRE_HIGHLIGHTS = [
   'Immersive sound',
   '4K visuals',
   'Custom design',
@@ -47,66 +47,73 @@ const CERTIFICATE_CAPTION = 'Raghul S, KNX Partner No. 153229, KNX Basic course'
 
 export const AboutPage: React.FC<AboutPageProps> = ({ onBackHome }) => {
   const [certStatus, setCertStatus] = useState<'ready' | 'missing'>('ready');
-  const [certExpanded, setCertExpanded] = useState(false);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   useEffect(() => {
-    if (!certExpanded) return;
+    if (!lightboxOpen) return;
     document.body.style.overflow = 'hidden';
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setCertExpanded(false);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxOpen(false);
     };
-    window.addEventListener('keydown', onKey);
+    window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = '';
-      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('keydown', onKeyDown);
     };
-  }, [certExpanded]);
+  }, [lightboxOpen]);
 
   return (
     <div className="bg-surface">
-      {/* 1. Hero */}
+      {/* ─── HERO ─── */}
       <section className="border-b border-border-subtle bg-surface-white py-section-sm md:py-section-md">
         <div className="mx-auto max-w-[1360px] px-gutter-lg md:px-gutter-2xl">
           <button
             type="button"
             onClick={onBackHome}
-            className="mb-gutter-xl inline-flex cursor-pointer items-center gap-2 font-label text-label-lg text-on-surface-muted transition-colors hover:text-primary-text"
+            className="page-eyebrow mb-gutter-xl inline-flex cursor-pointer items-center gap-2 font-label text-label-lg text-on-surface-muted transition-colors hover:text-primary-text"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to Home
           </button>
 
           <div className="flex max-w-3xl flex-col gap-gutter-md">
-            <span className="font-label text-label-eyebrow uppercase text-primary-text">
+            <span className="page-eyebrow font-label text-label-eyebrow uppercase text-primary-text">
               Automation | Security | Comfort
             </span>
             <h1 className="text-balance font-display text-display-xl-mobile text-on-surface md:text-display-xl">
-              Smart Spaces, Brighter Tomorrows
+              <span className="page-line-mask">
+                <span className="page-line-inner page-line-1">Smart Spaces,</span>
+              </span>
+              <span className="page-line-mask">
+                <span className="page-line-inner page-line-2">Brighter Tomorrows</span>
+              </span>
             </h1>
           </div>
         </div>
       </section>
 
-      {/* 2. Intro */}
-      <section className="reveal-item border-b border-border-subtle bg-surface py-section-sm">
+      {/* ─── INTRO ─── */}
+      <section className="anim-up border-b border-border-subtle bg-surface py-section-sm">
         <div className="mx-auto max-w-[1360px] px-gutter-lg md:px-gutter-2xl">
-          <p className="max-w-3xl font-body text-body-lg text-on-surface-muted">
+          <p className="page-desc max-w-3xl font-body text-body-lg text-on-surface-muted">
             SmartNest delivers smart home solutions in Hosur and Bengaluru.
           </p>
         </div>
       </section>
 
-      {/* 3. Four Pillars */}
-      <section className="reveal-item border-b border-border-subtle bg-surface-white py-section-sm md:py-section-md">
+      {/* ─── OUR PILLARS ─── */}
+      <section className="border-b border-border-subtle bg-surface-white py-section-sm md:py-section-md">
         <div className="mx-auto max-w-[1360px] px-gutter-lg md:px-gutter-2xl">
-          <span className="mb-gutter-lg block font-label text-label-eyebrow uppercase text-primary-text">
+          <span className="anim-up mb-gutter-lg block font-label text-label-eyebrow uppercase text-primary-text">
             OUR PILLARS
           </span>
           <div className="grid grid-cols-1 gap-gutter-lg sm:grid-cols-2 lg:grid-cols-4">
             {PILLARS.map((pillar, idx) => (
               <div
                 key={pillar.title}
-                className="flex flex-col gap-gutter-sm rounded-sm border border-border-subtle bg-surface p-gutter-lg"
+                className={`anim-card ${
+                  idx === 1 ? 'anim-d1' : idx === 2 ? 'anim-d2' : idx === 3 ? 'anim-d3' : ''
+                } flex flex-col gap-gutter-sm rounded-sm border border-border-subtle bg-surface p-gutter-lg`}
               >
                 <span className="font-label text-body-sm tabular-nums text-primary-text">
                   0{idx + 1}
@@ -120,37 +127,33 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onBackHome }) => {
         </div>
       </section>
 
-      {/* 4 & 5. Vision & Mission */}
-      <section className="reveal-item border-b border-border-subtle bg-surface py-section-sm md:py-section-md">
+      {/* ─── VISION & MISSION ─── */}
+      <section className="border-b border-border-subtle bg-surface py-section-sm md:py-section-md">
         <div className="mx-auto grid max-w-[1360px] grid-cols-1 gap-gutter-xl px-gutter-lg md:grid-cols-2 md:px-gutter-2xl">
-          <div className="flex flex-col gap-gutter-md rounded-sm border border-border-subtle bg-surface-white p-gutter-xl">
+          <div className="anim-left flex flex-col gap-gutter-md rounded-sm border border-border-subtle bg-surface-white p-gutter-xl">
             <span className="font-label text-label-eyebrow uppercase text-primary-text">
               VISION
             </span>
             <p className="font-headline text-headline-md leading-relaxed text-on-surface">
-              To be a trusted leader in smart home and automation solutions,
-              creating intelligent spaces for a safer, more comfortable and
-              sustainable tomorrow.
+              To be a trusted leader in smart home and automation solutions, creating intelligent spaces for a safer, more comfortable and sustainable tomorrow.
             </p>
           </div>
-          <div className="flex flex-col gap-gutter-md rounded-sm border border-border-subtle bg-surface-white p-gutter-xl">
+
+          <div className="anim-right anim-d1 flex flex-col gap-gutter-md rounded-sm border border-border-subtle bg-surface-white p-gutter-xl">
             <span className="font-label text-label-eyebrow uppercase text-primary-text">
               MISSION
             </span>
             <p className="font-headline text-headline-md leading-relaxed text-on-surface">
-              To deliver high-quality, reliable and innovative automation
-              solutions that enhance everyday living, ensure security, and
-              provide complete customer satisfaction through technology and
-              expertise.
+              To deliver high-quality, reliable and innovative automation solutions that enhance everyday living, ensure security, and provide complete customer satisfaction through technology and expertise.
             </p>
           </div>
         </div>
       </section>
 
-      {/* 6. What We Do */}
-      <section className="reveal-item border-b border-border-subtle bg-surface-white py-section-sm md:py-section-md">
+      {/* ─── WHAT WE DO ─── */}
+      <section className="border-b border-border-subtle bg-surface-white py-section-sm md:py-section-md">
         <div className="mx-auto max-w-[1360px] px-gutter-lg md:px-gutter-2xl">
-          <div className="mb-gutter-xl flex flex-col gap-gutter-xs">
+          <div className="anim-up mb-gutter-xl flex flex-col gap-gutter-xs">
             <span className="font-label text-label-eyebrow uppercase text-primary-text">
               WHAT WE DO
             </span>
@@ -159,7 +162,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onBackHome }) => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-px border border-border-subtle bg-border-subtle sm:grid-cols-2 lg:grid-cols-3">
+          <div className="anim-card anim-d1 grid grid-cols-1 gap-px border border-border-subtle bg-border-subtle sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((service, idx) => (
               <div
                 key={service}
@@ -177,10 +180,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onBackHome }) => {
         </div>
       </section>
 
-      {/* 7. Home Theatre */}
-      <section className="reveal-item border-b border-border-subtle bg-surface py-section-sm md:py-section-md">
+      {/* ─── HOME THEATRE ─── */}
+      <section className="border-b border-border-subtle bg-surface py-section-sm md:py-section-md">
         <div className="mx-auto grid max-w-[1360px] grid-cols-1 items-start gap-gutter-xl px-gutter-lg md:grid-cols-12 md:px-gutter-2xl">
-          <div className="flex flex-col gap-gutter-sm md:col-span-5">
+          <div className="anim-left flex flex-col gap-gutter-sm md:col-span-5">
             <span className="font-label text-label-eyebrow uppercase text-primary-text">
               HOME THEATRE
             </span>
@@ -188,14 +191,15 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onBackHome }) => {
               Dedicated cinema experiences at home.
             </h2>
           </div>
-          <div className="md:col-span-7">
+
+          <div className="anim-right anim-d1 md:col-span-7">
             <ul className="divide-y divide-border-subtle border-y border-border-subtle bg-surface-white px-gutter-lg">
-              {HOME_THEATRE_POINTS.map((point) => (
+              {HOME_THEATRE_HIGHLIGHTS.map((item) => (
                 <li
-                  key={point}
+                  key={item}
                   className="py-gutter-md font-body text-body-lg text-on-surface"
                 >
-                  {point}
+                  {item}
                 </li>
               ))}
             </ul>
@@ -203,9 +207,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onBackHome }) => {
         </div>
       </section>
 
-      {/* 8. Numbers */}
-      <section className="reveal-item border-b border-border-subtle bg-surface-white py-gutter-xl md:py-gutter-2xl">
-        <div className="mx-auto max-w-[1360px] px-gutter-lg md:px-gutter-2xl">
+      {/* ─── STATS ─── */}
+      <section className="border-b border-border-subtle bg-surface-white py-gutter-xl md:py-gutter-2xl">
+        <div className="anim-up mx-auto max-w-[1360px] px-gutter-lg md:px-gutter-2xl">
           <div className="grid grid-cols-2 divide-y divide-border-subtle sm:grid-cols-4 sm:divide-x sm:divide-y-0">
             {STATS.map((stat, idx) => (
               <div
@@ -214,8 +218,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onBackHome }) => {
                   idx === 0
                     ? 'sm:pr-gutter-lg'
                     : idx === STATS.length - 1
-                    ? 'sm:pl-gutter-lg'
-                    : 'sm:px-gutter-lg'
+                      ? 'sm:pl-gutter-lg'
+                      : 'sm:px-gutter-lg'
                 }`}
               >
                 <span className="font-display text-display-lg tabular-nums text-on-surface">
@@ -230,20 +234,20 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onBackHome }) => {
         </div>
       </section>
 
-      {/* 9. Certification */}
-      <section className="reveal-item border-b border-border-subtle bg-surface-sage py-section-sm md:py-section-md">
-        <div className="mx-auto max-w-[1360px] px-gutter-lg md:px-gutter-2xl">
-          <div className="mb-gutter-lg flex flex-col gap-gutter-xs">
+      {/* ─── CERTIFICATION (CENTERED) ─── */}
+      <section className="border-b border-border-subtle bg-surface-sage py-section-sm md:py-section-md">
+        <div className="mx-auto flex max-w-[1360px] flex-col items-center px-gutter-lg text-center md:px-gutter-2xl">
+          <div className="anim-up mb-gutter-lg flex flex-col items-center gap-gutter-xs">
             <span className="font-label text-label-eyebrow uppercase text-primary-text">
               CERTIFICATION
             </span>
           </div>
 
-          <figure className="max-w-2xl overflow-hidden rounded-sm border border-border-subtle bg-surface-white p-gutter-md md:p-gutter-lg">
+          <figure className="anim-media anim-d1 mx-auto w-full max-w-2xl overflow-hidden rounded-sm border border-border-subtle bg-surface-white p-gutter-md md:p-gutter-lg">
             {certStatus === 'ready' ? (
               <button
                 type="button"
-                onClick={() => setCertExpanded(true)}
+                onClick={() => setLightboxOpen(true)}
                 className="block w-full cursor-zoom-in overflow-hidden rounded-sm border border-border-subtle bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
                 aria-label="Enlarge KNX certificate"
               >
@@ -251,7 +255,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onBackHome }) => {
                   src={CERTIFICATE_SRC}
                   alt={CERTIFICATE_CAPTION}
                   onError={() => setCertStatus('missing')}
-                  className="h-auto w-full object-contain"
+                  className="mx-auto h-auto w-full object-contain"
                 />
               </button>
             ) : (
@@ -261,17 +265,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onBackHome }) => {
                 </span>
               </div>
             )}
-            <figcaption className="mt-gutter-md font-body text-body-sm text-on-surface">
+            <figcaption className="mt-gutter-md text-center font-body text-body-sm text-on-surface">
               {CERTIFICATE_CAPTION}
             </figcaption>
           </figure>
         </div>
       </section>
 
-      {/* 10. Closing */}
-      <section className="reveal-item bg-surface py-section-sm md:py-section-md">
+      {/* ─── CLOSING CTA ─── */}
+      <section className="bg-surface py-section-sm md:py-section-md">
         <div className="mx-auto max-w-[1360px] px-gutter-lg md:px-gutter-2xl">
-          <div className="flex flex-col gap-gutter-lg rounded-sm border border-border-subtle bg-surface-white p-gutter-xl md:p-gutter-2xl">
+          <div className="anim-card flex flex-col gap-gutter-lg rounded-sm border border-border-subtle bg-surface-white p-gutter-xl md:p-gutter-2xl">
             <h2 className="font-display text-display-lg-mobile text-on-surface md:text-display-lg">
               One Home, Total Control
             </h2>
@@ -282,7 +286,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onBackHome }) => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-sm bg-primary px-gutter-lg py-3 font-label text-label-lg text-on-primary transition-colors hover:bg-primary-hover"
               >
-                <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span className="tabular-nums">WhatsApp 96559 52225</span>
               </a>
               <a
@@ -291,7 +295,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onBackHome }) => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-sm border border-border-subtle bg-surface-white px-gutter-lg py-3 font-label text-label-lg text-on-surface transition-colors hover:border-primary hover:text-primary-text"
               >
-                <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span className="tabular-nums">WhatsApp 63840 79529</span>
               </a>
               <a
@@ -306,21 +310,21 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onBackHome }) => {
         </div>
       </section>
 
-      {/* Enlarged certificate modal */}
-      {certExpanded && (
+      {/* ─── ENLARGED CERTIFICATE LIGHTBOX ─── */}
+      {lightboxOpen && (
         <div
           className="modal-backdrop fixed inset-0 z-[120] flex items-center justify-center bg-on-surface/75 p-gutter-md backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
           aria-label={CERTIFICATE_CAPTION}
           onClick={(e) => {
-            if (e.target === e.currentTarget) setCertExpanded(false);
+            if (e.target === e.currentTarget) setLightboxOpen(false);
           }}
         >
           <div className="modal-panel relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-sm border border-border-subtle bg-surface-white p-gutter-md md:p-gutter-lg">
             <button
               type="button"
-              onClick={() => setCertExpanded(false)}
+              onClick={() => setLightboxOpen(false)}
               aria-label="Close enlarged certificate"
               className="absolute right-4 top-4 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-sm border border-border-subtle bg-surface-white text-on-surface transition-colors hover:border-primary hover:text-primary-text"
             >
