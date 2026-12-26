@@ -6,6 +6,8 @@ interface ArchitecturalImageProps {
   className?: string;
   id?: string;
   style?: React.CSSProperties;
+  loading?: 'eager' | 'lazy';
+  fetchPriority?: 'high' | 'low' | 'auto';
 }
 
 export const ArchitecturalImage: React.FC<ArchitecturalImageProps> = ({
@@ -14,6 +16,8 @@ export const ArchitecturalImage: React.FC<ArchitecturalImageProps> = ({
   className = '',
   id,
   style,
+  loading = 'lazy',
+  fetchPriority,
 }) => {
   const [hasError, setHasError] = useState(false);
 
@@ -63,6 +67,8 @@ export const ArchitecturalImage: React.FC<ArchitecturalImageProps> = ({
       id={id}
       src={src}
       alt={alt}
+      loading={loading}
+      fetchPriority={fetchPriority}
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}

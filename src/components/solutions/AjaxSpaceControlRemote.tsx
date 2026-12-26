@@ -201,7 +201,7 @@ export const AjaxMobileNotificationPopup: React.FC<AjaxMobileNotificationPopupPr
       `}</style>
 
       {/* Sleek iOS/Android phone bezel notification preview */}
-      <div className="overflow-hidden rounded-[22px] border border-red-500/50 bg-[#14161a]/96 p-4 text-white shadow-[0_24px_60px_rgba(0,0,0,0.58),0_0_24px_rgba(239,68,68,0.28)] backdrop-blur-md">
+      <div className="perf-blur-card overflow-hidden rounded-[22px] border border-red-500/50 bg-[#14161a]/96 p-4 text-white shadow-[0_24px_60px_rgba(0,0,0,0.58),0_0_24px_rgba(239,68,68,0.28)] backdrop-blur-md">
         {/* Top app bar mimicking Ajax Security System mobile notification */}
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -304,12 +304,21 @@ export const IntruderDoorAttempt: React.FC<IntruderDoorAttemptProps> = ({
   const tagRef = useRef<SVGGElement>(null);
   const tagTextRef = useRef<SVGTextElement>(null);
 
+  const svgRef = useRef<SVGSVGElement>(null);
+
   useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
     triggeredRef.current = false;
     startRef.current = performance.now();
     const walkDurationMs = 2900;
+    let isVisible = true;
+    let isTabVisible = !document.hidden;
+    let disposed = false;
 
     const frame = (ts: number) => {
+      rafRef.current = null;
+      if (disposed || !isVisible || !isTabVisible) return;
       const elapsed = ts - startRef.current;
       const rawT = Math.min(1, elapsed / walkDurationMs);
       const easeT = 1 - Math.pow(1 - rawT, 2.2);
@@ -407,14 +416,44 @@ export const IntruderDoorAttempt: React.FC<IntruderDoorAttemptProps> = ({
       rafRef.current = requestAnimationFrame(frame);
     };
 
-    rafRef.current = requestAnimationFrame(frame);
+    const resume = () => {
+      if (disposed || !isVisible || !isTabVisible || rafRef.current !== null) return;
+      rafRef.current = requestAnimationFrame(frame);
+    };
+    const visObs = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible) resume();
+        else if (rafRef.current !== null) {
+          cancelAnimationFrame(rafRef.current);
+          rafRef.current = null;
+        }
+      },
+      { threshold: 0.02 }
+    );
+    visObs.observe(svg);
+    const onVisibility = () => {
+      isTabVisible = !document.hidden;
+      if (isTabVisible) resume();
+      else if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    resume();
     return () => {
+      disposed = true;
+      visObs.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     };
   }, [walkKey]);
 
   return (
     <svg
+      ref={svgRef}
       aria-hidden="true"
       viewBox="0 0 1600 900"
       className="pointer-events-none absolute inset-0 h-full w-full"

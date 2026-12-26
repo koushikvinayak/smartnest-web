@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { GateAction } from './gateData';
+import { getDevicePerfProfile } from '../../utils/deviceTier';
 
 const LOGICAL_W = 1600;
 const LOGICAL_H = 900;
@@ -244,9 +245,10 @@ export const SlidingGateCanvas: React.FC<SlidingGateCanvasProps> = ({
     photo.decoding = 'async';
     bg.decoding = 'async';
 
+    const perf = getDevicePerfProfile();
     const syncCanvasSize = () => {
       const rect = stage.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, perf.maxDpr);
       const cssW = Math.max(320, rect.width || LOGICAL_W);
       const nextW = Math.min(LOGICAL_W, Math.round(cssW * dpr));
       const nextH = Math.round((nextW * LOGICAL_H) / LOGICAL_W);
@@ -400,7 +402,7 @@ export const SlidingGateCanvas: React.FC<SlidingGateCanvasProps> = ({
           depth: false,
           stencil: false,
           preserveDrawingBuffer: false,
-          powerPreference: 'default',
+          powerPreference: perf.powerPreference === 'high-performance' ? 'default' : 'low-power',
         });
         if (!context) return false;
         const precFormat = context.getShaderPrecisionFormat(context.FRAGMENT_SHADER, context.HIGH_FLOAT);

@@ -213,14 +213,22 @@ const AcuSenseHumanTracker: React.FC<{
   const ptzHeadRef = useRef<SVGGElement>(null);
   const ptzConeRef = useRef<SVGPolygonElement>(null);
   const ptzLabelRef = useRef<SVGTextElement>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
     arrivedRef.current = false;
     startRef.current = performance.now();
     const walkDurationMs = 3800;
     const trailDots: { x: number; y: number }[] = [];
+    let isVisible = true;
+    let isTabVisible = !document.hidden;
+    let disposed = false;
 
     const drawFrame = (ts: number) => {
+      rafRef.current = null;
+      if (disposed || !isVisible || !isTabVisible) return;
       const elapsed = ts - startRef.current;
       const rawT = Math.min(1, elapsed / walkDurationMs);
       // Smooth deceleration approaching the oak door landing
@@ -410,9 +418,38 @@ const AcuSenseHumanTracker: React.FC<{
       rafRef.current = requestAnimationFrame(drawFrame);
     };
 
-    rafRef.current = requestAnimationFrame(drawFrame);
+    const resume = () => {
+      if (disposed || !isVisible || !isTabVisible || rafRef.current !== null) return;
+      rafRef.current = requestAnimationFrame(drawFrame);
+    };
+    const visObs = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible) resume();
+        else if (rafRef.current !== null) {
+          cancelAnimationFrame(rafRef.current);
+          rafRef.current = null;
+        }
+      },
+      { threshold: 0.02 }
+    );
+    visObs.observe(svg);
+    const onVisibility = () => {
+      isTabVisible = !document.hidden;
+      if (isTabVisible) resume();
+      else if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    resume();
 
     return () => {
+      disposed = true;
+      visObs.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
       if (rafRef.current !== null) {
         cancelAnimationFrame(rafRef.current);
         rafRef.current = null;
@@ -427,6 +464,7 @@ const AcuSenseHumanTracker: React.FC<{
 
   return (
     <svg
+      ref={svgRef}
       aria-hidden="true"
       viewBox="0 0 1600 900"
       className="pointer-events-none absolute inset-0 h-full w-full"

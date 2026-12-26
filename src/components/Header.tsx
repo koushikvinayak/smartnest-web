@@ -36,6 +36,19 @@ export const Header: React.FC<HeaderProps> = ({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [mobileOpen]);
+
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     setMobileOpen(false);
     if (onNavigate) {
@@ -51,7 +64,7 @@ export const Header: React.FC<HeaderProps> = ({
         scrolled ? 'border-secondary/60' : 'border-border-subtle'
       }`}
     >
-      <div className="mx-auto flex h-20 max-w-[1360px] items-center justify-between gap-gutter-lg px-gutter-lg md:px-gutter-2xl">
+      <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-gutter-lg px-gutter-lg sm:h-20 md:px-gutter-2xl">
         {/* Left: Brand Wordmark */}
         <a
           href="#hero"
@@ -140,18 +153,18 @@ export const Header: React.FC<HeaderProps> = ({
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="border-t border-border-subtle bg-surface-white px-gutter-lg py-gutter-lg lg:hidden"
+          className="mobile-scroll-contain safe-pb max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border-subtle bg-surface-white px-gutter-lg py-gutter-md lg:hidden"
         >
           <nav
             aria-label="Mobile navigation"
-            className="flex flex-col gap-gutter-md"
+            className="flex flex-col"
           >
             {NAV_LINKS.map((link) => (
               <a
                 key={link.id}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
-                className={`border-b border-border-subtle py-2 font-label text-label-lg ${
+                className={`flex min-h-[48px] items-center border-b border-border-subtle font-label text-label-lg ${
                   activeSection === link.id
                     ? 'text-primary-text'
                     : 'text-on-surface'
@@ -163,7 +176,7 @@ export const Header: React.FC<HeaderProps> = ({
             <a
               href="#contact"
               onClick={(e) => handleLinkClick(e, '#contact')}
-              className="border-b border-border-subtle py-2 font-label text-label-lg text-on-surface"
+              className="flex min-h-[48px] items-center border-b border-border-subtle font-label text-label-lg text-on-surface"
             >
               Contact
             </a>
@@ -173,7 +186,7 @@ export const Header: React.FC<HeaderProps> = ({
                 setMobileOpen(false);
                 onBookConsultation();
               }}
-              className="mt-gutter-sm inline-flex cursor-pointer items-center justify-center rounded-sm bg-primary px-gutter-lg py-3 font-label text-label-lg text-on-primary transition-colors duration-state-change hover:bg-primary-hover"
+              className="mt-gutter-md inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-sm bg-primary px-gutter-lg py-3 font-label text-label-lg text-on-primary transition-colors duration-state-change hover:bg-primary-hover"
             >
               Book Consultation
             </button>

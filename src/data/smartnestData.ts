@@ -32,11 +32,11 @@ import arissQuadSwitchImg from '../assets/images/ariss_quad_switch_1798019325815
 import arissRelayModuleImg from '../assets/images/ariss_relay_module_1798019326372.jpg';
 import arissCurtainControllerImg from '../assets/images/ariss_curtain_controller_1798019325459.jpg';
 import sectorHomeTheatreImg from '../assets/images/sector_home_theatre_1798101578354.jpg';
+import securityAjaxCctvComboImg from '../assets/images/security_ajax_cctv_combo_1798290669689.jpg';
 
 export interface SolutionItem {
   id: string;
   routeSlug: 'knx' | 'wireless' | 'security' | 'water';
-  videoSrc: string;
   eyebrow: string;
   title: string;
   summary: string;
@@ -142,7 +142,6 @@ export const SOLUTIONS: SolutionItem[] = [
   {
     id: 'knx-smart-automation',
     routeSlug: 'knx',
-    videoSrc: '/assets/aistudio/home-automation-clip_e28a0993.mp4',
     eyebrow: '01 — SMART SWITCHES',
     title: 'Unified Architectural Control',
     summary:
@@ -167,39 +166,37 @@ export const SOLUTIONS: SolutionItem[] = [
   {
     id: 'wireless-gate-automation',
     routeSlug: 'wireless',
-    videoSrc: '/videos/wireless.mp4',
     eyebrow: '02 — GATE AUTOMATION',
     title: 'Effortless Arrival & Entry',
     summary:
-      'Sliding, swing, bi-fold and tri-fold automated driveway gates operated with a unified Autozon remote.',
+      'Sliding, swing, bi-fold and tri-fold automated driveway gates operated with a unified LivFuture remote.',
     image: '/src/assets/images/solution_wireless_gate_1797874610304.webp',
     imageAlt:
       'Contemporary white villa entrance with automated architectural driveway gate',
     colSpanClass: 'md:col-span-5',
     aspectClass: 'aspect-[4/3] md:aspect-[4/3.6]',
     overview:
-      'Automate every residential and commercial driveway with heavy-duty sliding, dual-leaf swing, bi-fold, and tri-fold gate motors paired with the brushed-steel Autozon 4-button remote.',
+      'Automate every residential and commercial driveway with heavy-duty sliding, dual-leaf swing, bi-fold, and tri-fold gate motors paired with the brushed-steel LivFuture 4-button remote.',
     capabilities: [
       'Sliding, swing, bi-fold, and tri-fold automated gate motors',
-      'Unified Autozon 4-button brushed-steel remote control',
+      'Unified LivFuture 4-button brushed-steel remote control',
       'Arrival night-scene lighting triggered on gate opening',
       'Pedestrian partial-open and obstacle reversal safety',
       'Intercom and smart video doorbell connectivity',
     ],
-    compatibleEcosystems: ['AUTOZON', 'ONETOUCH', 'GM'],
+    compatibleEcosystems: ['LIVFUTURE', 'ONETOUCH', 'GM'],
     idealFor: 'Independent villas, gated communities, and commercial driveways',
   },
   {
     id: 'intelligent-security',
     routeSlug: 'security',
-    videoSrc: '/assets/aistudio/smart-lock-clip_88d87c07.mp4',
     eyebrow: '03 — INTELLIGENT SECURITY',
     title: 'Discreet Perimeter Protection',
     summary:
       'Biometric smart locks, intrusion alarms, video doorbells and intelligent CCTV surveillance.',
-    image: '/src/assets/images/solution_security_1797874611567.webp',
+    image: securityAjaxCctvComboImg,
     imageAlt:
-      'Minimalist brushed-steel biometric smart lock on an architectural oak entrance door',
+      'Ajax wireless security system kit paired with matte-white bullet and 360-degree PTZ dome CCTV cameras on a warm travertine wall',
     colSpanClass: 'md:col-span-5',
     aspectClass: 'aspect-[4/3]',
     overview:
@@ -217,7 +214,6 @@ export const SOLUTIONS: SolutionItem[] = [
   {
     id: 'automatic-water-control',
     routeSlug: 'water',
-    videoSrc: '/assets/aistudio/pool-waves-4k_922c1b5f.mp4',
     eyebrow: '04 — AUTOMATIC WATER CONTROL',
     title: 'Precision Resource Management',
     summary:
@@ -236,7 +232,7 @@ export const SOLUTIONS: SolutionItem[] = [
       'Manual override and scheduling controls',
       'Overflow prevention and low-water alerts',
     ],
-    compatibleEcosystems: ['NAREEN ELECTRIC', 'KNX', 'TUYA'],
+    compatibleEcosystems: ['NAREN ELECTRIX', 'KNX', 'TUYA'],
     idealFor: 'Independent villas, apartment associations, hotels, and campuses',
   },
 ];
@@ -682,10 +678,9 @@ export const PARTNERS: PartnerItem[] = [
   },
   {
     slug: 'nareen-electric',
-    name: 'NAREEN ELECTRIC',
-    logo: '/assets/aistudio/nareen-electric_15c69f07.png',
+    name: 'NAREN ELECTRIX',
+    logo: '/assets/aistudio/image_5b94eb6b.png',
     blendOnTint: true,
-    colSpanClass: 'col-span-1 sm:col-span-2 lg:col-span-2',
     role: 'Automatic water level controllers, pump automation, and dry-run protection',
     products: [
       {
@@ -824,6 +819,20 @@ export const PARTNERS: PartnerItem[] = [
       },
     ],
   },
+  {
+    slug: 'livfuture',
+    name: 'LIVFUTURE',
+    logo: '/assets/aistudio/image_21b1bc2d.png',
+    blendOnTint: true,
+    role: 'Automated sliding, swing, bi-fold and tri-fold driveway gate systems and RF remotes',
+  },
+  {
+    slug: 'control4',
+    name: 'CONTROL4',
+    logo: '/assets/aistudio/image_2131c815.png',
+    blendOnTint: true,
+    role: 'Whole-home luxury automation, multi-room AV, private cinema control, and smart home orchestration',
+  },
 ];
 
 export const CONTACT_INFO = {
@@ -838,6 +847,7 @@ export const CONTACT_INFO = {
 };
 
 export const CONSULTATION_SOLUTIONS = [
+  'KNX Wired Automation',
   'Smart Switches',
   'Gate Automation',
   'Intelligent Security',

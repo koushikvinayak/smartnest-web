@@ -1,16 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { AboutPage } from './components/AboutPage';
 import { ArchitecturalImage } from './components/ArchitecturalImage';
 import { ConsultationModal } from './components/ConsultationModal';
 import { DetailModal, DetailModalContent } from './components/DetailModal';
 import { Header } from './components/Header';
 import { OpeningSequence } from './components/OpeningSequence';
 import { SectorArtwork } from './components/SectorArtwork';
-import { SmartBuilding3DStudio } from './components/SmartBuilding3DStudio';
-import { SolutionModelPage } from './components/SolutionModelPage';
 import { TestimonialCarousel } from './components/TestimonialCarousel';
 import { BuildingModelId } from './components/three/types';
+import { getDevicePerfProfile } from './utils/deviceTier';
+
+const AboutPage = lazy(() =>
+  import('./components/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const SmartBuilding3DStudio = lazy(() =>
+  import('./components/SmartBuilding3DStudio').then((m) => ({ default: m.SmartBuilding3DStudio }))
+);
+const SolutionModelPage = lazy(() =>
+  import('./components/SolutionModelPage').then((m) => ({ default: m.SolutionModelPage }))
+);
 import {
   BRAND_IMAGES,
   CONTACT_INFO,
@@ -81,10 +89,7 @@ export default function App() {
   );
   const [showOpening, setShowOpening] = useState(() => {
     if (typeof window === 'undefined') return false;
-    const prefersReduced =
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return false;
+    if (getDevicePerfProfile().skipIntro) return false;
     return parseHash(window.location.hash).page === 'home';
   });
   const [logoDocked, setLogoDocked] = useState(false);
@@ -249,7 +254,7 @@ export default function App() {
       : undefined;
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-surface font-body text-on-surface antialiased selection:bg-primary-tint selection:text-on-surface">
+    <div className="min-h-[100dvh] overflow-x-clip bg-surface font-body text-on-surface antialiased selection:bg-primary-tint selection:text-on-surface">
       {/* Cinematic Opening Sequence (homepage initial load only) */}
       {showOpening && (
         <OpeningSequence
@@ -273,32 +278,64 @@ export default function App() {
       <main ref={mainRef}>
         {route.page === 'about' ? (
           <div key={routeKey}>
-            <AboutPage onBackHome={() => navigateTo('#hero')} />
+            <Suspense
+              fallback={
+                <div className="flex min-h-[60dvh] items-center justify-center bg-surface">
+                  <div className="h-8 w-8 animate-spin rounded-full border-2 border-border-subtle border-t-primary" aria-label="Loading page" />
+                </div>
+              }
+            >
+              <AboutPage onBackHome={() => navigateTo('#hero')} />
+            </Suspense>
           </div>
         ) : route.page === 'theatre' ? (
           <div key={routeKey}>
-            <SmartBuilding3DStudio
-              initialModel="theatre"
-              standaloneTheatre
-              onBack={() => navigateTo('#hero')}
-            />
+            <Suspense
+              fallback={
+                <div className="flex min-h-[60dvh] items-center justify-center bg-surface">
+                  <div className="h-8 w-8 animate-spin rounded-full border-2 border-border-subtle border-t-primary" aria-label="Loading 3D studio" />
+                </div>
+              }
+            >
+              <SmartBuilding3DStudio
+                initialModel="theatre"
+                standaloneTheatre
+                onBack={() => navigateTo('#hero')}
+              />
+            </Suspense>
           </div>
         ) : route.page === 'sector' ? (
           <div key={routeKey}>
-            <SmartBuilding3DStudio
-              initialModel={route.model}
-              onBack={() => navigateTo('#sectors')}
-              onSwitchModel={(nextModel) => {
-                window.history.replaceState(null, '', `#sectors/${nextModel}`);
-              }}
-            />
+            <Suspense
+              fallback={
+                <div className="flex min-h-[60dvh] items-center justify-center bg-surface">
+                  <div className="h-8 w-8 animate-spin rounded-full border-2 border-border-subtle border-t-primary" aria-label="Loading 3D studio" />
+                </div>
+              }
+            >
+              <SmartBuilding3DStudio
+                initialModel={route.model}
+                onBack={() => navigateTo('#sectors')}
+                onSwitchModel={(nextModel) => {
+                  window.history.replaceState(null, '', `#sectors/${nextModel}`);
+                }}
+              />
+            </Suspense>
           </div>
         ) : route.page === 'solution' && routeSolution ? (
           <div key={routeKey}>
-            <SolutionModelPage
-              solution={routeSolution}
-              onBackToSolutions={() => navigateTo('#solutions')}
-            />
+            <Suspense
+              fallback={
+                <div className="flex min-h-[60dvh] items-center justify-center bg-surface">
+                  <div className="h-8 w-8 animate-spin rounded-full border-2 border-border-subtle border-t-primary" aria-label="Loading interactive demo" />
+                </div>
+              }
+            >
+              <SolutionModelPage
+                solution={routeSolution}
+                onBackToSolutions={() => navigateTo('#solutions')}
+              />
+            </Suspense>
           </div>
         ) : route.page === 'solution' ? (
           <section key={routeKey} className="min-h-[60vh] bg-surface py-section-sm md:py-section-md">
@@ -328,7 +365,7 @@ export default function App() {
           id="hero"
           className="border-b border-border-subtle bg-surface-white"
         >
-          <div className="mx-auto flex min-h-[84vh] max-w-[1360px] items-center px-gutter-lg py-gutter-xl md:px-gutter-2xl lg:py-gutter-2xl">
+          <div className="mx-auto flex min-h-[84svh] max-w-[1360px] items-center px-gutter-lg py-gutter-xl md:px-gutter-2xl lg:py-gutter-2xl">
             <div className="grid w-full grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12 lg:gap-gutter-2xl">
               {/* Left Editorial Column */}
               <div className="flex flex-col gap-gutter-lg py-gutter-md lg:col-span-5">
@@ -366,10 +403,10 @@ export default function App() {
                 </p>
 
                 {/* Refined CTAs */}
-                <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+                <div className="flex flex-col gap-gutter-sm pt-gutter-sm sm:flex-row sm:flex-wrap sm:items-center sm:gap-gutter-md">
                   <a
                     href="#solutions"
-                    className="intro-cta-1 inline-flex items-center justify-center rounded-sm bg-primary px-gutter-lg py-3.5 font-label text-label-lg text-on-primary transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    className="intro-cta-1 inline-flex w-full items-center justify-center rounded-sm bg-primary px-gutter-lg py-3.5 font-label text-label-lg text-on-primary transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto"
                   >
                     Explore Our Solutions
                   </a>
@@ -377,7 +414,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => openConsultation()}
-                    className="intro-cta-2 inline-flex cursor-pointer items-center justify-center rounded-sm border border-border-subtle bg-surface-white px-gutter-lg py-3.5 font-label text-label-lg text-on-surface transition-colors duration-state-change ease-state-change hover:border-primary hover:text-primary-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    className="intro-cta-2 inline-flex w-full cursor-pointer items-center justify-center rounded-sm border border-border-subtle bg-surface-white px-gutter-lg py-3.5 font-label text-label-lg text-on-surface transition-colors duration-state-change ease-state-change hover:border-primary hover:text-primary-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto"
                   >
                     Book a Consultation
                   </button>
@@ -403,6 +440,8 @@ export default function App() {
                     id="hero-parallax-img"
                     src={BRAND_IMAGES.heroVilla}
                     alt="Modern luxury smart villa overlooking the ocean with integrated architectural lighting"
+                    loading="eager"
+                    fetchPriority="high"
                     className="h-full w-full object-cover object-right"
                   />
                   <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-surface-white/25 to-transparent" />
@@ -453,21 +492,26 @@ export default function App() {
         <section
           id="partners"
           aria-label="Technology partners"
-          className="border-b border-border-subtle bg-surface py-section-sm md:py-section-md"
+          className="cv-section border-b border-border-subtle bg-surface py-section-sm md:py-section-md"
         >
           <div className="mx-auto max-w-[1360px] px-gutter-lg md:px-gutter-2xl">
             <div className="anim-up mx-auto mb-gutter-xl max-w-xl text-center">
               <span className="mb-gutter-xs block font-label text-label-eyebrow uppercase text-primary-text">
-                11 CERTIFIED ECOSYSTEMS
+                {PARTNERS.length} CERTIFIED ECOSYSTEMS
               </span>
               <h2 className="font-headline text-headline-lg-mobile text-on-surface md:text-headline-lg">
                 Connected through trusted innovation.
               </h2>
             </div>
 
-            <div className="anim-card anim-d1 grid grid-cols-2 gap-px border border-border-subtle bg-border-subtle sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-              {PARTNERS.map((partner, idx) => {
+            {(() => {
+              const primaryRowSlugs = ['nareen-electric', 'livfuture', 'control4'];
+              const featuredBottom = PARTNERS.filter((p) => primaryRowSlugs.includes(p.slug));
+              const mainGrid = PARTNERS.filter((p) => !primaryRowSlugs.includes(p.slug));
+
+              const renderTile = (partner: (typeof PARTNERS)[number], idx: number, large = false) => {
                 const isSelected = activePartnerIndex === idx;
+                const isLivFuture = partner.slug === 'livfuture';
                 return (
                   <button
                     key={partner.name}
@@ -476,9 +520,7 @@ export default function App() {
                     onMouseEnter={() => setActivePartnerIndex(idx)}
                     onFocus={() => setActivePartnerIndex(idx)}
                     onClick={() => setActivePartnerIndex(idx)}
-                    className={`flex h-24 cursor-pointer items-center justify-center px-gutter-md py-gutter-md transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-primary sm:h-28 ${
-                      partner.colSpanClass ?? ''
-                    } ${
+                    className={`flex h-24 cursor-pointer items-center justify-center overflow-hidden px-gutter-md py-gutter-md transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-primary sm:h-28 ${
                       isSelected
                         ? 'bg-primary-tint'
                         : 'bg-surface-white hover:bg-surface'
@@ -489,16 +531,35 @@ export default function App() {
                       alt={`${partner.name} logo`}
                       loading="lazy"
                       decoding="async"
-                      className={`max-h-12 w-auto object-contain transition-transform duration-state-change hover:scale-[1.04] sm:max-h-14 ${
-                        partner.colSpanClass ? 'max-w-[200px]' : 'max-w-[136px]'
+                      className={`w-auto object-contain transition-transform duration-state-change hover:scale-[1.06] ${
+                        large
+                          ? isLivFuture
+                            ? 'h-24 scale-[1.32] sm:h-28 sm:scale-[1.38]'
+                            : 'h-24 scale-[1.18] sm:h-28 sm:scale-[1.24]'
+                          : 'max-h-12 max-w-[136px] sm:max-h-14'
                       } ${
                         partner.blendOnTint ? 'mix-blend-multiply' : 'rounded-[3px]'
                       }`}
                     />
                   </button>
                 );
-              })}
-            </div>
+              };
+
+              return (
+                <div className="anim-card anim-d1 overflow-hidden border border-border-subtle bg-border-subtle">
+                  <div className="grid grid-cols-2 gap-px sm:grid-cols-5">
+                    {mainGrid.map((partner) =>
+                      renderTile(partner, PARTNERS.indexOf(partner))
+                    )}
+                  </div>
+                  <div className="mt-px grid grid-cols-1 gap-px sm:grid-cols-3">
+                    {featuredBottom.map((partner) =>
+                      renderTile(partner, PARTNERS.indexOf(partner), true)
+                    )}
+                  </div>
+                </div>
+              );
+            })()}
 
             <div className="mt-gutter-md min-h-[24px] text-center">
               {activePartner ? (
@@ -521,7 +582,7 @@ export default function App() {
         {/* 7. KNX FEATURE SECTION */}
         <section
           id="knx"
-          className="border-b border-border-subtle bg-surface-white py-section-sm md:py-section-md"
+          className="cv-section border-b border-border-subtle bg-surface-white py-section-sm md:py-section-md"
         >
           <div className="mx-auto max-w-[1360px] px-gutter-lg md:px-gutter-2xl">
             <div className="grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12 lg:gap-gutter-2xl">
@@ -683,7 +744,7 @@ export default function App() {
         {/* 8. SMART SOLUTIONS SECTION */}
         <section
           id="solutions"
-          className="border-b border-border-subtle bg-surface py-section-sm md:py-section-md"
+          className="cv-section border-b border-border-subtle bg-surface py-section-sm md:py-section-md"
         >
           <div className="mx-auto max-w-[1360px] px-gutter-lg md:px-gutter-2xl">
             {/* Section Header */}
@@ -760,7 +821,7 @@ export default function App() {
         {/* 8B. DEDICATED HOME THEATRE SECTION (under Smart Solutions — no redirect to KNX models) */}
         <section
           id="home-theatre"
-          className="scroll-mt-20 border-b border-border-subtle bg-surface-white py-section-sm md:py-section-md"
+          className="cv-section scroll-mt-20 border-b border-border-subtle bg-surface-white py-section-sm md:py-section-md"
         >
           <div className="mx-auto max-w-[1360px] px-gutter-lg md:px-gutter-2xl">
             <div className="grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12 lg:gap-gutter-2xl">
@@ -835,12 +896,20 @@ export default function App() {
             {/* Inline Interactive 3D Home Theatre (stays on Home page — zero redirect to model section) */}
             {showInlineTheatre && (
               <div className="mt-gutter-2xl overflow-hidden rounded-sm border border-border-subtle bg-surface">
-                <SmartBuilding3DStudio
-                  initialModel="theatre"
-                  standaloneTheatre
-                  embedded
-                  onBack={() => setShowInlineTheatre(false)}
-                />
+                <Suspense
+                  fallback={
+                    <div className="flex min-h-[420px] items-center justify-center bg-[#09131f]">
+                      <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-[#56cfd9]" aria-label="Loading 3D Home Theatre" />
+                    </div>
+                  }
+                >
+                  <SmartBuilding3DStudio
+                    initialModel="theatre"
+                    standaloneTheatre
+                    embedded
+                    onBack={() => setShowInlineTheatre(false)}
+                  />
+                </Suspense>
               </div>
             )}
           </div>
@@ -849,7 +918,7 @@ export default function App() {
         {/* 9. CLIENT REVIEWS */}
         <section
           id="reviews"
-          className="border-b border-border-subtle bg-surface-white py-section-sm md:py-section-md"
+          className="cv-section border-b border-border-subtle bg-surface-white py-section-sm md:py-section-md"
         >
           <div className="anim-card mx-auto max-w-[1360px] px-gutter-lg md:px-gutter-2xl">
             <TestimonialCarousel />
@@ -859,7 +928,7 @@ export default function App() {
         {/* 11. FINAL CTA SECTION */}
         <section
           id="consultation"
-          className="bg-surface py-section-sm md:py-section-md"
+          className="cv-section bg-surface py-section-sm md:py-section-md"
         >
           <div className="mx-auto max-w-[1360px] px-gutter-lg md:px-gutter-2xl">
             <div className="grid grid-cols-1 overflow-hidden rounded-sm border border-border-subtle bg-surface-white lg:grid-cols-12">
@@ -911,7 +980,7 @@ export default function App() {
       {/* 12. FOOTER */}
       <footer
         id="contact"
-        className="border-t border-border-subtle bg-surface-white"
+        className="cv-footer safe-pb border-t border-border-subtle bg-surface-white"
       >
         <div className="mx-auto max-w-[1360px] px-gutter-lg py-section-sm md:px-gutter-2xl">
           <div className="grid grid-cols-1 gap-gutter-xl border-b border-border-subtle pb-gutter-2xl md:grid-cols-12">

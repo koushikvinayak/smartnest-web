@@ -153,7 +153,7 @@ export const GateAutomationDemo: React.FC<GateAutomationDemoProps> = ({
             Select Gate Model
           </span>
           <span className="font-body text-xs text-on-surface-muted">
-            One unified Autozon 4-button remote operates every gate model
+            One unified LivFuture 4-button remote operates every gate model
           </span>
         </div>
 

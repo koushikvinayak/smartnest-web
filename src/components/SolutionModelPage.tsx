@@ -1,11 +1,29 @@
-import React, { useState } from 'react';
+import React, { lazy, Suspense, useState } from 'react';
 import { ArrowLeft, CheckCircle2, Radio, SlidersHorizontal } from 'lucide-react';
 import { SolutionItem } from '../data/smartnestData';
-import { GateAutomationDemo } from './GateAutomationDemo';
 import { ECOSYSTEM_FEATURES, GATE_MODELS, GateType } from './gates/gateData';
-import { KnxSolutionStudio } from './solutions/KnxSolutionStudio';
-import { SecuritySolutionStudio } from './solutions/SecuritySolutionStudio';
-import { WaterSolutionStudio } from './solutions/WaterSolutionStudio';
+
+const GateAutomationDemo = lazy(() =>
+  import('./GateAutomationDemo').then((m) => ({ default: m.GateAutomationDemo }))
+);
+const KnxSolutionStudio = lazy(() =>
+  import('./solutions/KnxSolutionStudio').then((m) => ({ default: m.KnxSolutionStudio }))
+);
+const SecuritySolutionStudio = lazy(() =>
+  import('./solutions/SecuritySolutionStudio').then((m) => ({ default: m.SecuritySolutionStudio }))
+);
+const WaterSolutionStudio = lazy(() =>
+  import('./solutions/WaterSolutionStudio').then((m) => ({ default: m.WaterSolutionStudio }))
+);
+
+const StudioFallback: React.FC = () => (
+  <div className="flex min-h-[60dvh] items-center justify-center bg-surface">
+    <div
+      className="h-8 w-8 animate-spin rounded-full border-2 border-border-subtle border-t-primary"
+      aria-label="Loading interactive studio"
+    />
+  </div>
+);
 
 interface SolutionModelPageProps {
   solution: SolutionItem;
@@ -22,31 +40,37 @@ export const SolutionModelPage: React.FC<SolutionModelPageProps> = ({
 
   if (solution.routeSlug === 'knx') {
     return (
-      <KnxSolutionStudio
-        eyebrow={solution.eyebrow}
-        title={solution.title}
-        onBackToSolutions={onBackToSolutions}
-      />
+      <Suspense fallback={<StudioFallback />}>
+        <KnxSolutionStudio
+          eyebrow={solution.eyebrow}
+          title={solution.title}
+          onBackToSolutions={onBackToSolutions}
+        />
+      </Suspense>
     );
   }
 
   if (solution.routeSlug === 'security') {
     return (
-      <SecuritySolutionStudio
-        eyebrow={solution.eyebrow}
-        title={solution.title}
-        onBackToSolutions={onBackToSolutions}
-      />
+      <Suspense fallback={<StudioFallback />}>
+        <SecuritySolutionStudio
+          eyebrow={solution.eyebrow}
+          title={solution.title}
+          onBackToSolutions={onBackToSolutions}
+        />
+      </Suspense>
     );
   }
 
   if (solution.routeSlug === 'water') {
     return (
-      <WaterSolutionStudio
-        eyebrow={solution.eyebrow}
-        title={solution.title}
-        onBackToSolutions={onBackToSolutions}
-      />
+      <Suspense fallback={<StudioFallback />}>
+        <WaterSolutionStudio
+          eyebrow={solution.eyebrow}
+          title={solution.title}
+          onBackToSolutions={onBackToSolutions}
+        />
+      </Suspense>
     );
   }
 
@@ -95,10 +119,12 @@ export const SolutionModelPage: React.FC<SolutionModelPageProps> = ({
             </div>
 
             <div className="page-stage-reveal">
-              <GateAutomationDemo
-                selectedType={selectedGate}
-                onSelectType={setSelectedGate}
-              />
+              <Suspense fallback={<StudioFallback />}>
+                <GateAutomationDemo
+                  selectedType={selectedGate}
+                  onSelectType={setSelectedGate}
+                />
+              </Suspense>
             </div>
           </div>
         </div>

@@ -5,6 +5,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { ChevronDown, ChevronUp, Layers, RotateCcw, RotateCw } from 'lucide-react';
 import { buildBuildingModel, BuildingRig } from './buildingBuilders';
 import { createProceduralTexturePack, ProceduralTexturePack } from './proceduralTextures';
+import { getDevicePerfProfile } from '../../utils/deviceTier';
 import {
   BUILDING_SPECS,
   BuildingControlState,
@@ -47,6 +48,7 @@ export const SmartBuildingCanvas: React.FC<SmartBuildingCanvasProps> = ({
   const [cutawayOpen, setCutawayOpen] = useState(false);
   const [autoOrbit, setAutoOrbit] = useState(false);
   const [hoveredRoomLabel, setHoveredRoomLabel] = useState<string | null>(null);
+  const [contextLost, setContextLost] = useState(false);
 
   const modelIdRef = useRef(modelId);
   const controlRef = useRef(controlState);
@@ -110,19 +112,27 @@ export const SmartBuildingCanvas: React.FC<SmartBuildingCanvasProps> = ({
       return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
     })();
 
+    const perf = getDevicePerfProfile();
+    let currentDpr = isSoftwareGl
+      ? 1
+      : Math.min(window.devicePixelRatio || 1, perf.maxDpr);
+    let shadowsActive = !isSoftwareGl && perf.shadowsEnabled;
+
     const width = container.clientWidth || 960;
     const height = container.clientHeight || 540;
 
     const renderer = new THREE.WebGLRenderer({
-      antialias: !isSoftwareGl,
-      powerPreference: 'high-performance',
+      antialias: !isSoftwareGl && perf.antialias,
+      powerPreference: perf.powerPreference,
+      failIfMajorPerformanceCaveat: false,
     });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = STUDIO_LIGHTING.exposure;
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
-    renderer.shadowMap.enabled = !isSoftwareGl;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.setPixelRatio(currentDpr);
+    renderer.shadowMap.enabled = shadowsActive;
+    renderer.shadowMap.type =
+      perf.tier === 'low' ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
     renderer.setSize(width, height);
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
@@ -169,8 +179,9 @@ export const SmartBuildingCanvas: React.FC<SmartBuildingCanvasProps> = ({
       STUDIO_LIGHTING.moonIntensity
     );
     moonLight.position.set(...STUDIO_LIGHTING.moonPos);
-    moonLight.castShadow = !isSoftwareGl;
-    moonLight.shadow.mapSize.set(2048, 2048);
+    moonLight.castShadow = shadowsActive;
+    const shadowSize = perf.shadowMapSize;
+    moonLight.shadow.mapSize.set(shadowSize, shadowSize);
     moonLight.shadow.camera.near = 2;
     moonLight.shadow.camera.far = 48;
     const d = 14;
@@ -298,18 +309,67 @@ export const SmartBuildingCanvas: React.FC<SmartBuildingCanvasProps> = ({
     });
     resizeObs.observe(container);
 
-    // Animation Loop with software-WebGL afterDraw fence pacing
+    // WebGL context loss/restore guard prevents black screen on GPU reset or low-memory phones
+    let isContextLost = false;
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      isContextLost = true;
+      loopRunning = false;
+      setContextLost(true);
+    };
+    const onContextRestored = () => {
+      isContextLost = false;
+      setContextLost(false);
+      resumeLoop();
+    };
+    renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
+    renderer.domElement.addEventListener('webglcontextrestored', onContextRestored, false);
+
+    // Animation Loop with visibility + off-screen pause, adaptive FPS governor & frame pacing
     let frameId = 0;
     let disposed = false;
+    let isVisible = true;
+    let isTabVisible = !document.hidden;
+    let loopRunning = false;
     let lastTs = performance.now();
+    let lastRenderTs = lastTs;
     const startTs = lastTs;
+    const minFrameMs = isSoftwareGl ? 0 : 1000 / perf.targetFps;
+
+    // Live adaptive DPR & shadow governor (samples every ~2.2s after warmup)
+    let sampleFrames = 0;
+    let sampleStart = lastTs + 1600;
+    const checkAdaptiveQuality = (now: number) => {
+      if (isSoftwareGl || now < sampleStart) return;
+      sampleFrames += 1;
+      const span = now - sampleStart;
+      if (span < 2200) return;
+      const fps = (sampleFrames * 1000) / span;
+      sampleFrames = 0;
+      sampleStart = now;
+
+      if (fps < 28 && currentDpr > 1) {
+        currentDpr = Math.max(1, Math.round((currentDpr - 0.25) * 4) / 4);
+        renderer.setPixelRatio(currentDpr);
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        if (w >= 10 && h >= 10) renderer.setSize(w, h);
+      } else if (fps < 18 && shadowsActive) {
+        shadowsActive = false;
+        moonLight.castShadow = false;
+        renderer.shadowMap.enabled = false;
+      }
+    };
 
     const afterDraw = (cb: () => void) => {
       const gl = renderer.getContext() as WebGL2RenderingContext;
       const sync = gl.fenceSync?.(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
       gl.flush();
       const poll = () => {
-        if (disposed) return;
+        if (disposed || !isVisible || !isTabVisible || isContextLost) {
+          loopRunning = false;
+          return;
+        }
         const st = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
         if (st === gl.UNSIGNALED) {
           frameId = window.setTimeout(poll, 5);
@@ -322,10 +382,22 @@ export const SmartBuildingCanvas: React.FC<SmartBuildingCanvasProps> = ({
     };
 
     const tick = () => {
-      if (disposed) return;
+      if (disposed || !isVisible || !isTabVisible || isContextLost) {
+        loopRunning = false;
+        return;
+      }
+      loopRunning = true;
       const now = performance.now();
+
+      // Clean frame pacing on low/medium laptops & phones keeps fans quiet and UI responsive
+      if (!isSoftwareGl && minFrameMs > 18 && now - lastRenderTs < minFrameMs - 2) {
+        frameId = requestAnimationFrame(tick);
+        return;
+      }
+
       const dt = Math.min(0.05, (now - lastTs) / 1000);
       lastTs = now;
+      lastRenderTs = now;
       const elapsed = (now - startTs) / 1000;
 
       // Smooth damped camera preset transitions
@@ -350,6 +422,7 @@ export const SmartBuildingCanvas: React.FC<SmartBuildingCanvasProps> = ({
       controls.autoRotate = autoOrbitRef.current;
       controls.update();
       renderer.render(scene, camera);
+      checkAdaptiveQuality(now);
 
       if (isSoftwareGl) {
         afterDraw(tick);
@@ -358,6 +431,30 @@ export const SmartBuildingCanvas: React.FC<SmartBuildingCanvasProps> = ({
       }
     };
 
+    const resumeLoop = () => {
+      if (disposed || loopRunning || !isVisible || !isTabVisible || isContextLost) return;
+      lastTs = performance.now();
+      lastRenderTs = lastTs;
+      sampleFrames = 0;
+      sampleStart = lastTs + 1200;
+      tick();
+    };
+
+    const visObs = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible) resumeLoop();
+      },
+      { threshold: 0.02 }
+    );
+    visObs.observe(container);
+
+    const onVisibilityChange = () => {
+      isTabVisible = !document.hidden;
+      if (isTabVisible) resumeLoop();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
     tick();
 
     return () => {
@@ -365,6 +462,10 @@ export const SmartBuildingCanvas: React.FC<SmartBuildingCanvasProps> = ({
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
       resizeObs.disconnect();
+      visObs.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
+      renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored);
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
       renderer.domElement.removeEventListener('pointerup', onPointerUp);
@@ -400,6 +501,22 @@ export const SmartBuildingCanvas: React.FC<SmartBuildingCanvasProps> = ({
     <div className="relative h-[440px] w-full overflow-hidden rounded-sm border border-white/10 bg-[#09131f] sm:h-[500px] lg:h-[540px]">
       {/* Isolated WebGL mount (zero sibling HUD interference) */}
       <div ref={mountRef} className="h-full w-full touch-none" />
+
+      {contextLost && (
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[#0b1624] p-6 text-center text-[#eaf4f4]">
+          <p className="font-headline text-xl">3D Graphics Paused</p>
+          <p className="max-w-sm font-body text-sm text-[#eaf4f4]/75">
+            Your browser temporarily reclaimed graphics memory. Reload the studio view to continue exploring.
+          </p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="cursor-pointer rounded-sm bg-[#087e8b] px-4 py-2 font-label text-xs uppercase tracking-wider text-white hover:bg-[#066670]"
+          >
+            Reload View
+          </button>
+        </div>
+      )}
 
       {/* Minimal Top-Left Spec Badge */}
       <div className="pointer-events-none absolute left-3 top-3 flex flex-col gap-1 sm:left-4 sm:top-4">

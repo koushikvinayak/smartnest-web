@@ -143,9 +143,9 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal-panel relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-sm border border-border-subtle bg-surface-white">
+      <div className="modal-panel safe-pb relative max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-sm border border-border-subtle bg-surface-white">
         {/* Header */}
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-gutter-md border-b border-border-subtle bg-surface-white px-gutter-lg py-gutter-lg md:px-gutter-xl">
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-gutter-md border-b border-border-subtle bg-surface-white px-gutter-lg py-gutter-md sm:py-gutter-lg md:px-gutter-xl">
           <div className="flex flex-col gap-gutter-xs">
             <span className="font-label text-label-eyebrow uppercase text-primary-text">
               PRIVATE CONSULTATION
@@ -161,7 +161,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close consultation modal"
-            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-sm border border-border-subtle text-on-surface-muted transition-colors hover:border-primary hover:text-on-surface"
+            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-sm border border-border-subtle text-on-surface-muted transition-colors hover:border-primary hover:text-on-surface"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -383,7 +383,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                         key={solution}
                         type="button"
                         onClick={() => toggleSolution(solution)}
-                        className={`cursor-pointer rounded-sm border px-3 py-1.5 font-label text-body-sm transition-colors duration-state-change ${
+                        className={`min-h-[40px] cursor-pointer rounded-sm border px-3 py-2 font-label text-body-sm transition-colors duration-state-change ${
                           selected
                             ? 'border-primary bg-primary-tint text-on-surface'
                             : 'border-border-subtle bg-surface-white text-on-surface-muted hover:border-secondary hover:text-on-surface'
@@ -423,17 +423,17 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                   <Phone className="h-4 w-4 text-primary-text" aria-hidden="true" />
                   {CONTACT_INFO.phonePrimary}
                 </a>
-                <div className="flex items-center gap-gutter-sm">
+                <div className="flex flex-col-reverse gap-gutter-sm sm:flex-row sm:items-center">
                   <button
                     type="button"
                     onClick={onClose}
-                    className="cursor-pointer rounded-sm border border-border-subtle px-gutter-md py-3 font-label text-label-lg text-on-surface-muted transition-colors hover:border-secondary hover:text-on-surface"
+                    className="w-full cursor-pointer rounded-sm border border-border-subtle px-gutter-md py-3 font-label text-label-lg text-on-surface-muted transition-colors hover:border-secondary hover:text-on-surface sm:w-auto"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="cursor-pointer rounded-sm bg-primary px-gutter-lg py-3 font-label text-label-lg text-on-primary transition-colors hover:bg-primary-hover"
+                    className="w-full cursor-pointer rounded-sm bg-primary px-gutter-lg py-3 font-label text-label-lg text-on-primary transition-colors hover:bg-primary-hover sm:w-auto"
                   >
                     Prepare Consultation Request
                   </button>

@@ -8,7 +8,6 @@ import {
 } from '../data/smartnestData';
 import { ArchitecturalImage } from './ArchitecturalImage';
 import { SectorArtwork } from './SectorArtwork';
-import { SolutionVideoPlayer } from './SolutionVideoPlayer';
 
 export type DetailModalContent =
   | { type: 'solution'; data: SolutionItem }
@@ -63,24 +62,26 @@ export const DetailModal: React.FC<DetailModalProps> = ({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal-panel relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-sm border border-border-subtle bg-surface-white">
+      <div className="modal-panel safe-pb relative max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-sm border border-border-subtle bg-surface-white">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close details"
-          className="absolute right-4 top-4 z-20 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-sm border border-border-subtle bg-surface-white/95 text-on-surface transition-colors hover:border-primary hover:text-primary-text"
+          className="absolute right-3 top-3 z-20 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm border border-border-subtle bg-surface-white/95 text-on-surface transition-colors hover:border-primary hover:text-primary-text sm:right-4 sm:top-4"
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
 
         {content.type === 'solution' && (
           <div>
-            <SolutionVideoPlayer
-              src={content.data.videoSrc}
-              poster={content.data.image}
-              alt={content.data.imageAlt}
-              active={true}
-            />
+            <div className="aspect-[16/9] w-full overflow-hidden border-b border-border-subtle bg-warm-sand">
+              <ArchitecturalImage
+                src={content.data.image}
+                alt={content.data.imageAlt}
+                loading="eager"
+                className="h-full w-full object-cover"
+              />
+            </div>
             <div className="flex flex-col gap-gutter-lg p-gutter-lg md:p-gutter-xl">
               <div className="flex flex-col gap-gutter-xs">
                 <span className="font-label text-label-eyebrow uppercase text-primary-text">
@@ -246,7 +247,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({
 
               {/* Interactive Layer Tabs */}
               <div
-                className="flex flex-wrap gap-1 border-b border-border-subtle"
+                className="flex flex-nowrap gap-1 overflow-x-auto border-b border-border-subtle"
                 role="tablist"
                 aria-label="KNX architecture layers"
               >
@@ -259,7 +260,7 @@ export const DetailModal: React.FC<DetailModalProps> = ({
                       role="tab"
                       aria-selected={selected}
                       onClick={() => setActiveKnxTab(layer.id)}
-                      className={`cursor-pointer border-b-2 px-3 py-2.5 font-label text-body-sm font-medium transition-colors duration-state-change ${
+                      className={`shrink-0 whitespace-nowrap cursor-pointer border-b-2 px-3 py-2.5 font-label text-body-sm font-medium transition-colors duration-state-change ${
                         selected
                           ? 'border-primary text-primary-text'
                           : 'border-transparent text-on-surface-muted hover:text-on-surface'

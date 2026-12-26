@@ -96,29 +96,39 @@ export const OpeningSequence: React.FC<OpeningSequenceProps> = ({
     // 3.35–4.85s: circle opens across the full viewport & words fade off while logo zooms forward
     // 4.85–6.30s: backdrop fades revealing homepage while logo glides into left side of SMARTNEST™
     // 6.30–6.55s: seamless cross-fade handoff to the live header logo
-    timers.push(window.setTimeout(() => setPhase('split'), 1450));
-    timers.push(window.setTimeout(() => setPhase('expand'), 3350));
+    // Faster mobile intro (~3.4s) so phone visitors reach interactive content quickly; full calm cadence on desktop
+    const mobileFast =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.(USE_IS_MOBILE_QUERY).matches;
+    const tSplit = mobileFast ? 700 : 1450;
+    const tExpand = mobileFast ? 1650 : 3350;
+    const tDock = mobileFast ? 2450 : 4850;
+    const tHandoff = mobileFast ? 3200 : 6300;
+    const tDone = mobileFast ? 3420 : 6560;
+
+    timers.push(window.setTimeout(() => setPhase('split'), tSplit));
+    timers.push(window.setTimeout(() => setPhase('expand'), tExpand));
     timers.push(
       window.setTimeout(() => {
         if (cancelled) return;
         const sizeNow = getBaseSize();
         setDockTarget(measureDockTarget(sizeNow));
         setPhase('dock');
-      }, 4850)
+      }, tDock)
     );
     timers.push(
       window.setTimeout(() => {
         if (cancelled) return;
         onDockRef.current?.();
         setPhase('handoff');
-      }, 6300)
+      }, tHandoff)
     );
     timers.push(
       window.setTimeout(() => {
         if (cancelled) return;
         setPhase('done');
         onCompleteRef.current?.();
-      }, 6560)
+      }, tDone)
     );
 
     return () => {
@@ -250,7 +260,7 @@ export const OpeningSequence: React.FC<OpeningSequenceProps> = ({
             opacity: logoOpacity,
             transition: logoTransition,
             filter:
-              phase === 'expand'
+              phase === 'expand' && !isMobile
                 ? 'drop-shadow(0 22px 44px rgba(16, 24, 32, 0.24))'
                 : 'none',
             willChange: 'transform, opacity',

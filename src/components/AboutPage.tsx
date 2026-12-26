@@ -321,12 +321,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onBackHome }) => {
             if (e.target === e.currentTarget) setLightboxOpen(false);
           }}
         >
-          <div className="modal-panel relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-sm border border-border-subtle bg-surface-white p-gutter-md md:p-gutter-lg">
+          <div className="modal-panel safe-pb relative max-h-[92dvh] w-full max-w-4xl overflow-y-auto rounded-sm border border-border-subtle bg-surface-white p-gutter-md md:p-gutter-lg">
             <button
               type="button"
               onClick={() => setLightboxOpen(false)}
               aria-label="Close enlarged certificate"
-              className="absolute right-4 top-4 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-sm border border-border-subtle bg-surface-white text-on-surface transition-colors hover:border-primary hover:text-primary-text"
+              className="absolute right-3 top-3 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm border border-border-subtle bg-surface-white text-on-surface transition-colors hover:border-primary hover:text-primary-text sm:right-4 sm:top-4"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>

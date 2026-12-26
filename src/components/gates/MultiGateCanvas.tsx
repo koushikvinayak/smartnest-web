@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { GateType } from './gateData';
+import { getDevicePerfProfile } from '../../utils/deviceTier';
 
 interface MultiGateCanvasProps {
   gateType: Exclude<GateType, 'sliding'>;
@@ -453,9 +454,10 @@ export const MultiGateCanvas: React.FC<MultiGateCanvasProps> = ({
     let backingW = 0;
     let backingH = 0;
 
+    const perf = getDevicePerfProfile();
     const syncSize = () => {
       const rect = stage.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, perf.maxDpr);
       const cssW = Math.max(320, rect.width || LOGICAL_W);
       const nextW = Math.min(LOGICAL_W, Math.round(cssW * dpr));
       const nextH = Math.round((nextW * LOGICAL_H) / LOGICAL_W);

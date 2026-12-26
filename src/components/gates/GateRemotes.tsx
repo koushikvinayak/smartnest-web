@@ -108,7 +108,7 @@ export const GateRemote: React.FC<GateRemoteProps> = ({
   return (
     <div
       role="group"
-      aria-label={`Autozon ${GATE_LABEL_MAP[gateType]} gate remote`}
+      aria-label={`LivFuture ${GATE_LABEL_MAP[gateType]} gate remote`}
       className="relative h-[332px] w-[216px] shrink-0 origin-center rounded-t-[36px] rounded-b-[46px] [background:linear-gradient(115deg,#7b7f85,#53565b_28%,#45484d_70%,#2e3034)] [box-shadow:inset_0_2px_2px_#fff6,inset_0_-9px_12px_#0008,inset_7px_0_10px_#ffffff1c,inset_-7px_0_10px_#0006,0_18px_28px_rgba(36,34,31,0.28)]"
     >
       <i
@@ -135,8 +135,8 @@ export const GateRemote: React.FC<GateRemoteProps> = ({
           </button>
         ))}
       </div>
-      <b className="absolute bottom-[30px] block w-full text-center font-body text-[27px] leading-none font-extrabold tracking-[0.5px] text-[#e4e6e9] [text-shadow:0_-1px_1px_#0009]">
-        AUTOZON
+      <b className="absolute bottom-[30px] block w-full text-center font-body text-[24px] leading-none font-extrabold tracking-[0.4px] text-[#e4e6e9] [text-shadow:0_-1px_1px_#0009]">
+        LIVFUTURE
       </b>
     </div>
   );
